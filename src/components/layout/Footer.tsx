@@ -1,13 +1,24 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Mail, MessageSquare, Linkedin, Instagram, Twitter, Github } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 export function Footer() {
   const currentYear = 2026;
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   return (
-    <footer className="border-t border-surface-border bg-canvas relative overflow-hidden">
+    <footer
+      className={cn(
+        "border-t border-surface-border bg-canvas relative overflow-hidden",
+        isHome ? "block lg:hidden" : "block"
+      )}
+    >
       {/* Top subtle line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-electric/30 to-transparent" />
 
