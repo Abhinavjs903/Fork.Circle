@@ -13,7 +13,7 @@ const FULL_DURATION = 3000;
 const REDUCED_DURATION = 850;
 
 export default function CrtIntro() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [isLeaving, setIsLeaving] = useState(false);
   const [isSkipping, setIsSkipping] = useState(false);
   const skipButtonRef = useRef<HTMLButtonElement>(null);
@@ -34,17 +34,20 @@ export default function CrtIntro() {
   }, []);
 
   useEffect(() => {
-    if (!didStartRef.current) {
-      try {
-        if (window.sessionStorage.getItem(SESSION_KEY)) return;
-        window.sessionStorage.setItem(SESSION_KEY, "true");
-      } catch (error) {
-        console.warn("FLUXON intro could not access sessionStorage.", error);
-      }
-      didStartRef.current = true;
-    }
+    if (didStartRef.current) return;
+    didStartRef.current = true;
 
-    setIsVisible(true);
+    // The intro is rendered in the initial HTML so it covers the page before
+    // hydration. Returning visitors are released immediately after this check.
+    try {
+      if (window.sessionStorage.getItem(SESSION_KEY)) {
+        setIsVisible(false);
+        return;
+      }
+      window.sessionStorage.setItem(SESSION_KEY, "true");
+    } catch (error) {
+      console.warn("FLUXON intro could not access sessionStorage.", error);
+    }
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
