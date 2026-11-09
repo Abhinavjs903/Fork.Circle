@@ -38,7 +38,7 @@ export default function CrtSignalField() {
     const field = fieldRef.current;
     if (!field) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Keep the CRT field idle until the intro exits; this avoids animating hidden screens during startup.\n    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     let pointerX = 0;
     let pointerY = 0;
