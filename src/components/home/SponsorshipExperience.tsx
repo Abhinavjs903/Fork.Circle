@@ -102,31 +102,31 @@ const COMMUNITY_TYPES = [
     number: "01",
     title: "Student Developer Communities",
     icon: Code2,
-    description: "Share knowledge, projects and opportunities with peers.",
+    description: "Share skills, projects and opportunities.",
   },
   {
     number: "02",
     title: "Hackathon Communities",
     icon: Trophy,
-    description: "Collaborate on events and explore relevant support.",
+    description: "Build events and find support.",
   },
   {
     number: "03",
     title: "College Technical Societies",
     icon: GraduationCap,
-    description: "Connect student initiatives across campuses.",
+    description: "Connect student initiatives.",
   },
   {
     number: "04",
     title: "Open Source Communities",
     icon: Cpu,
-    description: "Bring maintainers, contributors and curious builders together.",
+    description: "Connect maintainers and contributors.",
   },
   {
     number: "05",
     title: "Builder & Innovation Communities",
     icon: Sparkles,
-    description: "Turn shared ideas into collaborative initiatives.",
+    description: "Turn ideas into action.",
   },
 ];
 
@@ -431,9 +431,7 @@ export default function SponsorshipExperience() {
                 and community collaborations.
               </p>
               <p className="fx-home__supporting">
-                From monetary support and event goodies to technology credits,
-                prizes and industry connections — we help bring the right
-                opportunities to the right communities.
+                Monetary support. Goodies. Technology credits. Prizes. Industry connections.
               </p>
               <div className="fx-home__actions">
                 <button
@@ -483,9 +481,7 @@ export default function SponsorshipExperience() {
                 <h2 id="partner-heading">LET&apos;S MAKE YOUR NEXT EVENT HAPPEN.</h2>
               </div>
               <p>
-                Whether you&apos;re organising a hackathon, representing a
-                company or looking to collaborate with a growing technology
-                ecosystem, let&apos;s explore what we can build together.
+                Sponsorship and collaboration support for hackathons, companies and communities.
               </p>
             </header>
 
@@ -511,23 +507,6 @@ export default function SponsorshipExperience() {
                   })}
                 </div>
 
-                <div className="fx-company-value">
-                  <div className="fx-subheading">
-                    <span className="fx-eyebrow">FOR COMPANIES & PARTNERS</span>
-                    <p>Build relevant relationships with the next generation of makers.</p>
-                  </div>
-                  <div className="fx-company-value__grid">
-                    {COMPANY_BENEFITS.map((benefit) => {
-                      const Icon = benefit.icon;
-                      return (
-                        <div key={benefit.title}>
-                          <Icon aria-hidden="true" />
-                          <span>{benefit.title}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
               </div>
 
               <div className="fx-partner__form">
@@ -551,8 +530,7 @@ export default function SponsorshipExperience() {
                 </h2>
               </div>
               <p>
-                FLUXON brings student and technology communities together to
-                share resources, explore support and make collaborations happen.
+                We connect student builders, hackathon teams and campus communities.
               </p>
             </header>
             <div className="fx-communities__layout">
