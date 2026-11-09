@@ -4272,3 +4272,173 @@ body {
   .fx-crt-screen--about { top: -5%; left: 15%; width: 38vw; }
   .fx-crt-screen--team { top: 33%; left: -12%; width: 38vw; }
 }
+
+
+/* FLUXON visual finish: make the CRT field read as real hardware, not faint wireframes. */
+.fx-crt-field {
+  opacity: 1;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 51% 46%, rgb(var(--theme-accent) / 0.075), transparent 54%),
+    radial-gradient(ellipse at 10% 90%, rgb(var(--theme-accent) / 0.035), transparent 35%);
+}
+.fx-crt-screen {
+  opacity: 0.46;
+  padding: clamp(10px, 0.85vw, 15px);
+  border: 1px solid rgb(var(--theme-text) / 0.2);
+  border-radius: 22px 24px 28px 25px;
+  background:
+    linear-gradient(145deg, rgb(var(--theme-text) / 0.17), transparent 18%),
+    linear-gradient(135deg, rgb(var(--theme-elevated) / 0.95), rgb(var(--theme-canvas) / 0.96) 58%, rgb(var(--theme-subtle) / 0.92));
+  box-shadow:
+    inset 0 2px 2px rgb(var(--theme-text) / 0.2),
+    inset 0 -15px 25px rgb(0 0 0 / 0.56),
+    0 22px 60px rgb(0 0 0 / 0.5),
+    0 0 30px rgb(var(--theme-accent) / 0.12);
+  filter: saturate(1.12);
+}
+.fx-crt-screen__casing {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(115deg, rgb(var(--theme-text) / 0.12), transparent 20% 72%, rgb(var(--theme-accent) / 0.06)),
+    linear-gradient(160deg, rgb(var(--theme-elevated) / 0.98), rgb(var(--theme-canvas) / 0.98));
+  box-shadow:
+    inset 0 1px 0 rgb(var(--theme-text) / 0.18),
+    inset 0 -8px 18px rgb(0 0 0 / 0.4);
+}
+.fx-crt-screen__glass {
+  border: 2px solid rgb(var(--theme-text) / 0.13);
+  border-radius: 16px 14px 20px 18px / 14px 14px 19px 18px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(var(--theme-accent) / 0.17), transparent 72%),
+    linear-gradient(155deg, rgb(var(--theme-canvas) / 0.88), rgb(var(--theme-surface) / 0.94));
+  box-shadow:
+    inset 0 0 34px rgb(0 0 0 / 0.68),
+    inset 0 0 0 1px rgb(var(--theme-accent) / 0.12),
+    0 0 20px rgb(var(--theme-accent) / 0.1);
+}
+.fx-crt-screen__content {
+  opacity: 0.72;
+  gap: 9px;
+  padding: 11% 13%;
+  text-shadow: 0 0 10px rgb(var(--theme-accent) / 0.2), 1px 0 rgb(255 30 70 / 0.16), -1px 0 rgb(var(--theme-accent) / 0.2);
+}
+.fx-crt-screen__content > strong {
+  font-size: clamp(17px, 1.9vw, 31px);
+  letter-spacing: -0.045em;
+  text-shadow: 0 0 12px rgb(var(--theme-accent) / 0.28);
+}
+.fx-crt-screen__label { font-size: clamp(8px, 0.66vw, 11px); }
+.fx-crt-screen__detail,
+.fx-crt-screen__status { font-size: clamp(7px, 0.56vw, 10px); }
+.fx-crt-screen__preview i { font-size: clamp(6px, 0.46vw, 8px); }
+.fx-crt-screen__scanlines { opacity: 0.34; }
+.fx-crt-screen__reflection {
+  background:
+    linear-gradient(128deg, rgb(var(--theme-text) / 0.14), transparent 22% 65%, rgb(var(--theme-accent) / 0.08)),
+    radial-gradient(ellipse at 86% 4%, rgb(var(--theme-text) / 0.15), transparent 44%);
+}
+.fx-crt-screen__interference {
+  opacity: 0.12;
+  animation: fx-crt-glitch-sweep 7.5s steps(1, end) infinite;
+}
+.fx-crt-screen[data-mode="static"] .fx-crt-screen__interference {
+  opacity: 0.28;
+  animation: fx-crt-static 4.8s steps(1, end) infinite, fx-crt-glitch-sweep 6s steps(1, end) infinite;
+}
+.fx-crt-screen[data-mode="buffer"] .fx-crt-screen__glass {
+  animation: fx-crt-buffer-flicker 5.4s steps(1, end) infinite;
+}
+.fx-crt-screen__controls {
+  position: absolute;
+  right: 2.4%;
+  bottom: 10%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(5px, 0.55vw, 9px);
+  width: 7%;
+  min-width: 16px;
+  opacity: 0.85;
+}
+.fx-crt-screen__controls i {
+  display: block;
+  width: clamp(9px, 1.05vw, 16px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(var(--theme-text) / 0.32);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgb(var(--theme-text) / 0.28), rgb(var(--theme-canvas) / 0.95) 68%);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.6), inset 0 1px 1px rgb(var(--theme-text) / 0.16);
+}
+.fx-crt-screen__controls b {
+  display: block;
+  width: 72%;
+  height: clamp(16px, 2.2vw, 32px);
+  border: 1px solid rgb(var(--theme-text) / 0.13);
+  background: repeating-linear-gradient(to bottom, rgb(var(--theme-text) / 0.2) 0 1px, transparent 1px 3px);
+  opacity: 0.6;
+}
+.fx-crt-screen--home { top: 3%; left: 65%; width: clamp(330px, 36vw, 600px); }
+.fx-crt-screen--money { top: 56%; left: 66%; width: clamp(280px, 29vw, 470px); }
+.fx-crt-screen--goods { top: 68%; left: 2%; width: clamp(250px, 23vw, 370px); }
+.fx-crt-screen--credits { top: -12%; left: 82%; width: clamp(240px, 24vw, 390px); }
+.fx-crt-screen--communities { top: -13%; left: 23%; width: clamp(300px, 31vw, 500px); }
+.fx-crt-screen--about { top: 72%; left: 35%; width: clamp(240px, 23vw, 370px); }
+.fx-crt-screen--team { top: 31%; left: 84%; width: clamp(270px, 26vw, 420px); }
+
+/* Make the background screens readable as televisions while keeping foreground copy dominant. */
+.fx-crt-screen { opacity: 0.42; }
+.fx-experience[data-active-panel="home"] .fx-crt-screen--home,
+.fx-experience[data-active-panel="partner"] .fx-crt-screen--money,
+.fx-experience[data-active-panel="partner"] .fx-crt-screen--goods,
+.fx-experience[data-active-panel="partner"] .fx-crt-screen--credits,
+.fx-experience[data-active-panel="communities"] .fx-crt-screen--communities,
+.fx-experience[data-active-panel="about"] .fx-crt-screen--about,
+.fx-experience[data-active-panel="team"] .fx-crt-screen--team {
+  opacity: 0.58;
+  filter: brightness(1.2) saturate(1.18);
+}
+.fx-crt-field__shade {
+  background:
+    linear-gradient(90deg, rgb(var(--theme-canvas) / 0.12), transparent 26% 74%, rgb(var(--theme-canvas) / 0.12)),
+    linear-gradient(180deg, rgb(var(--theme-canvas) / 0.06), transparent 18% 82%, rgb(var(--theme-canvas) / 0.12)),
+    radial-gradient(ellipse at center, transparent 38%, rgb(var(--theme-canvas) / 0.2) 100%);
+}
+@keyframes fx-crt-glitch-sweep {
+  0%, 77%, 80%, 100% { opacity: 0.08; transform: translateY(0); }
+  78% { opacity: 0.5; transform: translateY(-12%); }
+  79% { opacity: 0.22; transform: translateY(8%); }
+}
+@keyframes fx-crt-buffer-flicker {
+  0%, 31%, 33%, 68%, 70%, 100% { filter: brightness(1); }
+  32%, 69% { filter: brightness(1.32) contrast(1.12); }
+}
+.fx-home__description { font-size: clamp(24px, 2.45vw, 35px); line-height: 1.2; max-width: 720px; }
+.fx-home__supporting { max-width: 570px; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; }
+.fx-section-heading h2 { font-size: clamp(44px, 5vw, 74px); line-height: 0.98; }
+.fx-section-heading > p { font-size: clamp(16px, 1.22vw, 18px); line-height: 1.65; }
+.fx-community-type h3 { font-size: clamp(18px, 1.35vw, 21px); }
+.fx-community-type p { font-size: 15px; line-height: 1.5; }
+.fx-support-card h3 { font-size: clamp(16px, 1.2vw, 19px); }
+.fx-support-card p { font-size: 14px; line-height: 1.55; }
+
+[data-theme="light"] .fx-crt-screen {
+  opacity: 0.11;
+  filter: saturate(0.55);
+}
+[data-theme="light"] .fx-crt-screen:hover,
+[data-theme="light"] .fx-crt-screen:focus-visible { opacity: 0.17; }
+
+@media (max-width: 1023px) {
+  .fx-crt-screen { opacity: 0.24; }
+  .fx-crt-screen__controls { display: none; }
+  .fx-home__description { font-size: clamp(22px, 4vw, 30px); }
+  .fx-section-heading h2 { font-size: clamp(36px, 6vw, 54px); }
+  .fx-community-type h3 { font-size: 17px; }
+  .fx-community-type p,
+  .fx-support-card p { font-size: 13px; }
+}
