@@ -4442,3 +4442,157 @@ body {
   .fx-community-type p,
   .fx-support-card p { font-size: 13px; }
 }
+
+
+/* FLUXON CRT hardware refinement — vintage television proportions, not floating cards. */
+.fx-crt-screen {
+  width: clamp(230px, 24vw, 390px);
+  aspect-ratio: 1.34;
+  padding: 0;
+  overflow: visible;
+  opacity: 0.2;
+  border: 1px solid rgb(var(--theme-text) / 0.3);
+  border-radius: 24px 25px 22px 22px / 20px 20px 24px 24px;
+  background:
+    linear-gradient(145deg, rgb(var(--theme-text) / 0.16), transparent 13% 74%, rgb(var(--theme-text) / 0.06)),
+    linear-gradient(155deg, #30343a 0%, #171b20 24%, #080b10 68%, #252a31 100%);
+  box-shadow:
+    inset 0 2px 2px rgb(255 255 255 / 0.28),
+    inset 0 -7px 12px rgb(0 0 0 / 0.8),
+    0 18px 40px rgb(0 0 0 / 0.42),
+    0 0 22px rgb(var(--theme-accent) / 0.07);
+  transform: translate3d(var(--screen-pointer-x, 0), var(--screen-pointer-y, 0), 0) rotate(var(--crt-tilt, -1deg));
+  transition: opacity 500ms ease, filter 500ms ease;
+}
+.fx-crt-screen::before {
+  right: 12%;
+  bottom: -5px;
+  left: 12%;
+  height: 5px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, #080a0d, #3b4048 50%, #080a0d);
+  box-shadow: 0 5px 8px rgb(0 0 0 / 0.65);
+}
+.fx-crt-screen__casing {
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(120deg, rgb(255 255 255 / 0.13), transparent 18% 75%, rgb(255 255 255 / 0.035)),
+    linear-gradient(155deg, #30343a 0%, #171b20 25%, #0d1117 72%, #252a30 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 -5px 10px rgb(0 0 0 / 0.72);
+}
+.fx-crt-screen__glass {
+  position: absolute;
+  inset: 5.5% 5.5% 22% 5.5%;
+  width: auto;
+  height: auto;
+  border: 4px solid #10141b;
+  border-radius: 16% / 10%;
+  background:
+    radial-gradient(ellipse at 48% 42%, rgb(var(--theme-accent) / 0.12), transparent 62%),
+    linear-gradient(145deg, #080c13, #030508 75%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.13),
+    inset 0 0 26px rgb(0 0 0 / 0.96),
+    0 0 0 2px rgb(105 117 135 / 0.32),
+    0 0 14px rgb(var(--theme-accent) / 0.12);
+}
+.fx-crt-screen__content {
+  inset: 0;
+  gap: 5px;
+  padding: 9% 11%;
+  opacity: 0.78;
+  overflow: hidden;
+}
+.fx-crt-screen__content > strong {
+  max-width: 88%;
+  font-size: clamp(11px, 1.1vw, 18px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.fx-crt-screen__label,
+.fx-crt-screen__detail,
+.fx-crt-screen__status {
+  font-size: clamp(5px, 0.43vw, 7px);
+  letter-spacing: 0.11em;
+}
+.fx-crt-screen__reflection {
+  border-radius: inherit;
+  background:
+    linear-gradient(128deg, rgb(255 255 255 / 0.16), transparent 22% 68%, rgb(var(--theme-accent) / 0.06)),
+    radial-gradient(ellipse at 82% 3%, rgb(255 255 255 / 0.13), transparent 42%);
+}
+.fx-crt-screen__scanlines { opacity: 0.3; }
+.fx-crt-screen__interference { opacity: 0.18; }
+.fx-crt-screen__controls {
+  right: 5%;
+  bottom: 6%;
+  left: 7%;
+  width: auto;
+  height: 11%;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: clamp(4px, 0.6vw, 9px);
+}
+.fx-crt-screen__controls i {
+  width: clamp(8px, 0.85vw, 13px);
+  border-color: rgb(190 198 208 / 0.42);
+  background: radial-gradient(circle at 34% 28%, #a9afb8, #30343b 45%, #090c11 76%);
+  box-shadow: 0 2px 3px #000, inset 0 1px 1px rgb(255 255 255 / 0.28);
+}
+.fx-crt-screen__controls b {
+  width: 24%;
+  height: 75%;
+  margin-left: auto;
+  border: 0;
+  background: repeating-linear-gradient(90deg, rgb(160 170 180 / 0.32) 0 1px, transparent 1px 3px);
+  opacity: 0.75;
+}
+.fx-crt-screen--home { --crt-tilt: -1.8deg; top: 3%; left: 65%; width: clamp(270px, 29vw, 470px); }
+.fx-crt-screen--partner { --crt-tilt: 1.2deg; top: 55%; left: 65%; width: clamp(250px, 25vw, 410px); }
+.fx-crt-screen--money { --crt-tilt: 1.2deg; top: 55%; left: 65%; width: clamp(250px, 25vw, 410px); }
+.fx-crt-screen--goods { --crt-tilt: -2deg; top: 68%; left: 2%; width: clamp(230px, 22vw, 360px); }
+.fx-crt-screen--credits { --crt-tilt: 2deg; top: -12%; left: 82%; width: clamp(220px, 22vw, 360px); }
+.fx-crt-screen--communities { --crt-tilt: 1.5deg; top: -13%; left: 23%; width: clamp(260px, 27vw, 440px); }
+.fx-crt-screen--about { --crt-tilt: -1deg; top: 72%; left: 35%; width: clamp(230px, 22vw, 360px); }
+.fx-crt-screen--team { --crt-tilt: 2deg; top: 31%; left: 84%; width: clamp(240px, 24vw, 390px); }
+.fx-experience[data-active-panel] .fx-crt-screen { opacity: 0.19; }
+.fx-experience[data-active-panel] .fx-crt-screen__content { opacity: 0.82; }
+.fx-crt-screen[data-mode="static"] .fx-crt-screen__glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 7px, rgb(255 255 255 / 0.08) 8px, transparent 10px);
+  animation: fx-crt-glitch-sweep 5.5s steps(1, end) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-crt-screen,
+  .fx-crt-screen__glass,
+  .fx-crt-screen__interference,
+  .fx-crt-screen__scanlines { animation: none !important; transition: none !important; }
+}
+@media (max-width: 1023px) {
+  .fx-crt-screen { opacity: 0.12; }
+  .fx-crt-screen__controls { display: none; }
+}
+
+/* The long community name should wrap cleanly instead of colliding with its icon. */
+.fx-community-type {
+  grid-template-columns: 26px 20px minmax(0, 1fr);
+  column-gap: 10px;
+}
+.fx-community-type h3 {
+  max-width: 230px;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.18;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+@media (min-width: 1024px) {
+  .fx-community-type h3 { max-width: 225px; }
+}

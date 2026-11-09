@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const SCREENS = [
   { id: "home", index: 0, className: "fx-crt-screen--home", label: "01 / HOME", title: "FLUXON", detail: "BUILD. CONNECT. COLLABORATE.", state: "SIGNAL ONLINE", mode: "stable", depth: 0.42 },
@@ -10,8 +10,29 @@ const SCREENS = [
   { id: "team", index: 4, className: "fx-crt-screen--team", label: "05 / TEAM & LINKS", title: "PEOPLE MAKE THE NETWORK", detail: "CONTACT · SOCIAL · COMMUNITY", state: "OPEN CHANNEL", mode: "buffer", depth: 0.78 },
 ] as const;
 
+const PAGE_CONTENT = [
+  { label: "01 / HOME", title: "FLUXON", detail: "BUILD · CONNECT · COLLABORATE", state: "SIGNAL ONLINE" },
+  { label: "02 / PARTNER", title: "SPONSORSHIPS & PARTNERSHIPS", detail: "FUNDING · GOODIES · CREDITS · PRIZES", state: "OPEN CHANNEL" },
+  { label: "03 / COMMUNITIES", title: "STUDENT DEVELOPER COMMUNITIES", detail: "HACKATHONS · CAMPUS · OPEN SOURCE", state: "5 NODES ONLINE" },
+  { label: "04 / ABOUT", title: "CONNECT · ENABLE · GROW", detail: "A SHARED TECHNOLOGY ECOSYSTEM", state: "SIGNAL ACQUIRED" },
+  { label: "05 / TEAM & LINKS", title: "PEOPLE MAKE THE NETWORK", detail: "CONTACT · SOCIAL · COMMUNITY", state: "OPEN CHANNEL" },
+] as const;
+
 export default function CrtSignalField() {
   const fieldRef = useRef<HTMLDivElement>(null);
+  const [activePage, setActivePage] = useState(0);
+  const page = PAGE_CONTENT[activePage] ?? PAGE_CONTENT[0];
+
+  useEffect(() => {
+    const handlePanelChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ index?: number }>).detail;
+      if (typeof detail?.index === "number" && detail.index >= 0 && detail.index < PAGE_CONTENT.length) {
+        setActivePage(detail.index);
+      }
+    };
+    window.addEventListener("fluxon-panel-change", handlePanelChange);
+    return () => window.removeEventListener("fluxon-panel-change", handlePanelChange);
+  }, []);
 
   useEffect(() => {
     const field = fieldRef.current;
@@ -67,10 +88,10 @@ export default function CrtSignalField() {
           <span className="fx-crt-screen__casing" aria-hidden="true" />
           <span className="fx-crt-screen__glass" aria-hidden="true">
             <span className="fx-crt-screen__content">
-              <span className="fx-crt-screen__label">{screen.label}</span>
-              <strong>{screen.title}</strong>
-              <span className="fx-crt-screen__detail">{screen.detail}</span>
-              <span className="fx-crt-screen__status"><i />{screen.state}</span>
+              <span className="fx-crt-screen__label">{page.label}</span>
+              <strong>{page.title}</strong>
+              <span className="fx-crt-screen__detail">{page.detail}</span>
+              <span className="fx-crt-screen__status"><i />{page.state}</span>
               <span className="fx-crt-screen__progress"><i /></span>
             </span>
             <span className="fx-crt-screen__reflection" />
