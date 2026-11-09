@@ -4596,4 +4596,17 @@ body {
 @media (min-width: 1024px) {
   .fx-community-type h3 { max-width: 225px; }
 }
-\n\n/* Startup performance: pause decorative background work while the CRT intro is covering the page. */\n.fluxon-intro-active .fx-crt-screen,\n.fluxon-intro-active .fx-crt-screen *,\n.fluxon-intro-active .fx-crt-screen *::before,\n.fluxon-intro-active .fx-crt-screen *::after {\n  animation-play-state: paused !important;\n}\n\n/* Keep the large background displays on the compositor during cursor parallax. */\n.fx-crt-screen {\n  will-change: transform;\n  backface-visibility: hidden;\n}\n
+
+/* Startup performance: pause decorative background work while the CRT intro is covering the page. */
+.fluxon-intro-active .fx-crt-screen,
+.fluxon-intro-active .fx-crt-screen *,
+.fluxon-intro-active .fx-crt-screen *::before,
+.fluxon-intro-active .fx-crt-screen *::after {
+  animation-play-state: paused !important;
+}
+
+/* Keep the large background displays on the compositor during cursor parallax. */
+.fx-crt-screen {
+  will-change: transform;
+  backface-visibility: hidden;
+}
