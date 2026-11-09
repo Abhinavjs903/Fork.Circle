@@ -45,9 +45,9 @@ export const siteConfig = {
     "FLUXON is a technology community that connects developers, students, hackathon organizers, startups, colleges and industry partners. We support technology communities and hackathon organizers through sponsorship acquisition, promotional partnerships, industry connections, speakers, mentors and collaborative opportunities. Our goal is to create an ecosystem where people and organizations can build meaningful connections.",
   
   meta: {
-    title: "FLUXON — Independent Technology & Builder Community",
+    title: "FLUXON — Hackathon Sponsorships & Partnerships",
     description:
-      "A premium technology ecosystem connecting developers, hackathon organizers, colleges, startups, and industry sponsors.",
+      "FLUXON helps hackathons and communities connect with relevant sponsors, companies and partners.",
     url: "https://fluxon.community",
   },
 

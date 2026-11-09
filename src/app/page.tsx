@@ -1,16 +1,18 @@
 import React from "react";
-import HorizontalExperience from "@/components/home/HorizontalExperience";
+import SponsorshipExperience from "@/components/home/SponsorshipExperience";
+import CrtIntro from "@/components/home/CrtIntro";
 
 export const metadata = {
-  title: "FLUXON — BUILD. CONNECT. COLLABORATE.",
+  title: "FLUXON — Hackathon Sponsorships & Partnerships",
   description:
-    "An independent technology community bridging student developers, hackathon organizers, colleges, startups, and corporate sponsors.",
+    "FLUXON helps hackathons and communities connect with relevant sponsors, companies and partners.",
 };
 
 export default function HomePage() {
   return (
-    <div className="w-full lg:h-[calc(100svh-4rem)] lg:overflow-hidden relative">
-      <HorizontalExperience />
+    <div className="w-full lg:h-[100svh] lg:overflow-hidden relative">
+      <CrtIntro />
+      <SponsorshipExperience />
     </div>
   );
 }

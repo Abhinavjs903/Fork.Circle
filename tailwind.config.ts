@@ -9,25 +9,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: "#07080B",
+        canvas: "rgb(var(--theme-canvas) / <alpha-value>)",
         surface: {
-          DEFAULT: "#0D0F16",
-          elevated: "#121622",
-          subtle: "#161B29",
-          border: "#1F2639",
-          "border-subtle": "#171D2B",
+          DEFAULT: "rgb(var(--theme-surface) / <alpha-value>)",
+          elevated: "rgb(var(--theme-elevated) / <alpha-value>)",
+          subtle: "rgb(var(--theme-subtle) / <alpha-value>)",
+          border: "rgb(var(--theme-border) / <alpha-value>)",
+          "border-subtle": "rgb(var(--theme-border-subtle) / <alpha-value>)",
         },
         cyan: {
-          electric: "#00F2FE",
-          neon: "#00F5D4",
-          dim: "#0891B2",
-          glow: "rgba(0, 242, 254, 0.15)",
+          electric: "rgb(var(--theme-accent) / <alpha-value>)",
+          neon: "rgb(var(--theme-accent-alt) / <alpha-value>)",
+          dim: "rgb(var(--theme-accent-dim) / <alpha-value>)",
+          glow: "rgb(var(--theme-accent) / 0.15)",
         },
         offwhite: {
-          50: "#FAFAFA",
-          100: "#F4F5F7",
-          200: "#E5E7EB",
-          300: "#D1D5DB",
+          50: "rgb(var(--theme-text) / <alpha-value>)",
+          100: "rgb(var(--theme-text) / <alpha-value>)",
+          200: "rgb(var(--theme-secondary) / <alpha-value>)",
+          300: "rgb(var(--theme-muted) / <alpha-value>)",
+        },
+        dim: {
+          DEFAULT: "rgb(var(--theme-muted) / <alpha-value>)",
         },
       },
       fontFamily: {

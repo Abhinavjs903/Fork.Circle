@@ -44,9 +44,9 @@ export function Footer() {
             </div>
 
             <p className="text-offwhite-300 text-sm leading-relaxed max-w-md">
-              An independent technology community bridging the gap between student
-              developers, hackathon organizers, colleges, startups and corporate sponsors.
-              Built for genuine collaboration, not superficial vanity metrics.
+              FLUXON helps hackathons and communities discover relevant
+              sponsors, company partners and collaboration opportunities. We
+              facilitate introductions; support is not guaranteed.
             </p>
 
             <div className="flex items-center gap-2 pt-2">

@@ -30,6 +30,10 @@ import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import BackgroundGrid from "@/components/shared/BackgroundGrid";
 import HeroVisual from "@/components/home/HeroVisual";
+import InteractiveNetwork, {
+  type NetworkNode,
+} from "@/components/home/InteractiveNetwork";
+import TiltCard from "@/components/home/TiltCard";
 import { cn } from "@/lib/utils";
 
 export interface StoryPanel {
@@ -47,11 +51,59 @@ export const STORY_PANELS: StoryPanel[] = [
   { id: "connect", label: "Connect", num: "05", category: "INITIATE" },
 ];
 
+const ABOUT_NODES: NetworkNode[] = [
+  { id: "builders", label: "Builders", x: 95, y: 30 },
+  { id: "communities", label: "Communities", x: 295, y: 108 },
+  { id: "fluxon", label: "FLUXON", x: 500, y: 68, central: true },
+  { id: "hackathons", label: "Hackathons", x: 705, y: 108 },
+  { id: "industry", label: "Industry", x: 905, y: 30 },
+];
+
+const ECOSYSTEM_NODES: NetworkNode[] = [
+  { id: "organizers", label: "Hackathon Organizers", x: 95, y: 30 },
+  { id: "colleges", label: "Colleges & Universities", x: 295, y: 108 },
+  { id: "fluxon", label: "FLUXON", x: 500, y: 68, central: true },
+  { id: "companies", label: "Technology Companies", x: 705, y: 108 },
+  { id: "communities", label: "Student Communities", x: 905, y: 30 },
+];
+
 export function HorizontalExperience() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [activeEcosystemNode, setActiveEcosystemNode] = useState<string | null>(
+    null
+  );
   const containerRef = useRef<HTMLDivElement>(null);
   const activeIndexRef = useRef(0);
   activeIndexRef.current = activeIndex;
+
+  const handleMagneticMove = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      if (
+        event.pointerType !== "mouse" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+
+      const target = event.currentTarget.querySelector<HTMLElement>(
+        ".magnetic-target"
+      );
+      if (!target) return;
+
+      const bounds = target.getBoundingClientRect();
+      const offsetX = (event.clientX - (bounds.left + bounds.width / 2)) * 0.12;
+      const offsetY = (event.clientY - (bounds.top + bounds.height / 2)) * 0.12;
+      target.style.transform = `translate(${Math.max(-8, Math.min(8, offsetX))}px, ${Math.max(-8, Math.min(8, offsetY))}px)`;
+    },
+    []
+  );
+
+  const resetMagnetic = (event: React.PointerEvent<HTMLDivElement>) => {
+    const target = event.currentTarget.querySelector<HTMLElement>(
+      ".magnetic-target"
+    );
+    if (target) target.style.transform = "";
+  };
 
   // Scroll to a specific panel
   const scrollToIndex = useCallback((index: number, smooth = true) => {
@@ -119,18 +171,36 @@ export function HorizontalExperience() {
 
     let isLocked = false;
     let accumulator = 0;
-    let resetTimer: NodeJS.Timeout | null = null;
+    let resetTimer: ReturnType<typeof setTimeout> | null = null;
+    let unlockTimer: ReturnType<typeof setTimeout> | null = null;
 
     const onWheel = (e: WheelEvent) => {
       // Only execute on desktop viewport
       if (window.innerWidth < 1024) return;
+
+      if (e.ctrlKey || e.shiftKey) return;
 
       // Allow natural horizontal trackpad swipes to pass directly to browser scroll engine
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
         return;
       }
 
-      // Intercept vertical wheel to control horizontal slide progression
+      const target = e.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          target.closest("input, textarea, select, [contenteditable='true']"))
+      ) {
+        return;
+      }
+
+      const direction = e.deltaY > 0 ? 1 : -1;
+      const canMoveInDirection =
+        direction > 0
+          ? activeIndexRef.current < STORY_PANELS.length - 1
+          : activeIndexRef.current > 0;
+      if (!canMoveInDirection) return;
+
       e.preventDefault();
 
       if (isLocked) return;
@@ -144,18 +214,14 @@ export function HorizontalExperience() {
 
       const threshold = 40; // Intentional wheel notch / flick threshold
       if (Math.abs(accumulator) >= threshold) {
-        const direction = accumulator > 0 ? 1 : -1;
-        const targetIndex = Math.max(
-          0,
-          Math.min(STORY_PANELS.length - 1, activeIndexRef.current + direction)
-        );
+        const targetIndex = activeIndexRef.current + direction;
 
         if (targetIndex !== activeIndexRef.current) {
           isLocked = true;
           scrollToIndex(targetIndex);
           accumulator = 0;
 
-          setTimeout(() => {
+          unlockTimer = setTimeout(() => {
             isLocked = false;
           }, 550); // Cooldown to preserve deliberate editorial slide transition
         }
@@ -166,17 +232,18 @@ export function HorizontalExperience() {
     return () => {
       container.removeEventListener("wheel", onWheel);
       if (resetTimer) clearTimeout(resetTimer);
+      if (unlockTimer) clearTimeout(unlockTimer);
     };
   }, [scrollToIndex]);
 
   // Keyboard navigation: Left/Right arrows, PageUp/Down, Home/End
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Do not intercept if focus is inside an input or form field
+      // Preserve keyboard navigation within editable controls.
       if (
-        ["INPUT", "TEXTAREA", "SELECT"].includes(
-          (e.target as HTMLElement)?.tagName
-        )
+        e.target instanceof HTMLElement &&
+        (e.target.isContentEditable ||
+          ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName))
       ) {
         return;
       }
@@ -333,31 +400,37 @@ export function HorizontalExperience() {
                   </span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-[1.08] uppercase">
-                  {siteConfig.heroHeadline}
+                <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-8xl xl:text-9xl font-extrabold text-white tracking-[-0.08em] leading-[0.85] uppercase">
+                  FLUXON
                 </h1>
 
-                <p className="text-sm sm:text-base md:text-lg text-offwhite-300 leading-relaxed max-w-2xl font-normal">
-                  {siteConfig.heroDescription}
+                <p className="font-mono text-lg sm:text-xl md:text-2xl text-cyan-electric tracking-[0.12em] font-semibold">
+                  BUILD. CONNECT. COLLABORATE.
+                </p>
+
+                <p className="text-sm sm:text-base md:text-lg text-offwhite-300 leading-relaxed max-w-xl font-normal">
+                  An independent technology community connecting builders,
+                  communities and industry through meaningful collaboration.
                 </p>
 
                 {/* Primary & Secondary CTAs */}
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
                   <Button
-                    onClick={() => scrollToIndex(2)}
+                    onClick={() => scrollToIndex(1)}
                     variant="primary"
                     size="md"
                     showArrow
                     className="cursor-pointer"
                   >
-                    Explore Collaborations
+                    Explore FLUXON
                   </Button>
                   <Button
-                    href="/communities"
+                    href="/collaborate"
                     variant="secondary"
                     size="md"
+                    showArrow
                   >
-                    Join the Community
+                    Collaborate With Us
                   </Button>
                 </div>
 
@@ -408,6 +481,12 @@ export function HorizontalExperience() {
                 Dismantling silos between grassroots talent and tier-one industry backing.
               </p>
             </div>
+
+            <InteractiveNetwork
+              nodes={ABOUT_NODES}
+              mode="proximity"
+              className="h-[112px] lg:h-[126px]"
+            />
 
             {/* 3 Concise Statements */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
@@ -516,7 +595,7 @@ export function HorizontalExperience() {
             {/* 3 Compact Capability Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
               {/* Card 1 */}
-              <div className="p-6 bg-surface border border-surface-border editorial-box flex flex-col justify-between group hover:border-cyan-electric/60 transition-all duration-300">
+              <TiltCard className="group p-6 bg-surface border border-surface-border editorial-box flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <span className="font-mono text-xs uppercase tracking-widest text-cyan-electric font-semibold">
@@ -529,7 +608,7 @@ export function HorizontalExperience() {
                   <h3 className="text-lg font-bold text-white mb-2 group-hover:text-cyan-electric transition-colors">
                     Hackathon Support
                   </h3>
-                  <p className="text-offwhite-300 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2">
+                  <p className="text-offwhite-300 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2 group-hover:line-clamp-none">
                     End-to-end guidance from prize track architecture and sponsor decks to judging panels and builder mobilization.
                   </p>
                   <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-offwhite-300">
@@ -554,10 +633,10 @@ export function HorizontalExperience() {
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </div>
-              </div>
+              </TiltCard>
 
               {/* Card 2 */}
-              <div className="p-6 bg-surface border border-surface-border editorial-box flex flex-col justify-between group hover:border-cyan-electric/60 transition-all duration-300">
+              <TiltCard className="group p-6 bg-surface border border-surface-border editorial-box flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <span className="font-mono text-xs uppercase tracking-widest text-cyan-electric font-semibold">
@@ -570,7 +649,7 @@ export function HorizontalExperience() {
                   <h3 className="text-lg font-bold text-white mb-2 group-hover:text-cyan-electric transition-colors">
                     Sponsorship & Partnerships
                   </h3>
-                  <p className="text-offwhite-300 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2">
+                  <p className="text-offwhite-300 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2 group-hover:line-clamp-none">
                     Direct bridge to tech corporations offering financial grants, GPU compute credits, and sandbox enterprise API access.
                   </p>
                   <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-offwhite-300">
@@ -595,10 +674,10 @@ export function HorizontalExperience() {
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </div>
-              </div>
+              </TiltCard>
 
               {/* Card 3 */}
-              <div className="p-6 bg-surface border border-surface-border editorial-box flex flex-col justify-between group hover:border-cyan-electric/60 transition-all duration-300">
+              <TiltCard className="group p-6 bg-surface border border-surface-border editorial-box flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <span className="font-mono text-xs uppercase tracking-widest text-cyan-electric font-semibold">
@@ -611,7 +690,7 @@ export function HorizontalExperience() {
                   <h3 className="text-lg font-bold text-white mb-2 group-hover:text-cyan-electric transition-colors">
                     Community Connections
                   </h3>
-                  <p className="text-offwhite-300 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2">
+                  <p className="text-offwhite-300 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2 group-hover:line-clamp-none">
                     Active federation uniting collegiate computing societies, student clubs, open-source hackers, and keynote speakers.
                   </p>
                   <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-offwhite-300">
@@ -636,7 +715,7 @@ export function HorizontalExperience() {
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </div>
-              </div>
+              </TiltCard>
             </div>
 
             {/* Bottom Action Strip */}
@@ -691,10 +770,28 @@ export function HorizontalExperience() {
               </p>
             </div>
 
+            <InteractiveNetwork
+              nodes={ECOSYSTEM_NODES}
+              activeNode={activeEcosystemNode}
+              onActiveNodeChange={setActiveEcosystemNode}
+              className="h-[112px] lg:h-[126px]"
+            />
+
             {/* Clean 4-Quadrant Visual Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {/* Entity 1 */}
-              <div className="p-6 bg-surface border border-surface-border hover:border-cyan-electric/50 transition-colors flex flex-col justify-between editorial-box">
+              <div
+                onPointerEnter={() => setActiveEcosystemNode("organizers")}
+                onPointerLeave={() => setActiveEcosystemNode(null)}
+                className={cn(
+                  "p-6 bg-surface border transition-all duration-200 flex flex-col justify-between editorial-box",
+                  activeEcosystemNode && activeEcosystemNode !== "organizers"
+                    ? "border-surface-border opacity-50"
+                    : activeEcosystemNode === "organizers"
+                      ? "border-cyan-electric/70"
+                      : "border-surface-border hover:border-cyan-electric/50"
+                )}
+              >
                 <div>
                   <div className="w-10 h-10 bg-surface-elevated border border-surface-border flex items-center justify-center text-cyan-electric mb-4">
                     <Trophy className="w-5 h-5" />
@@ -715,7 +812,18 @@ export function HorizontalExperience() {
               </div>
 
               {/* Entity 2 */}
-              <div className="p-6 bg-surface border border-surface-border hover:border-cyan-electric/50 transition-colors flex flex-col justify-between editorial-box">
+              <div
+                onPointerEnter={() => setActiveEcosystemNode("colleges")}
+                onPointerLeave={() => setActiveEcosystemNode(null)}
+                className={cn(
+                  "p-6 bg-surface border transition-all duration-200 flex flex-col justify-between editorial-box",
+                  activeEcosystemNode && activeEcosystemNode !== "colleges"
+                    ? "border-surface-border opacity-50"
+                    : activeEcosystemNode === "colleges"
+                      ? "border-cyan-electric/70"
+                      : "border-surface-border hover:border-cyan-electric/50"
+                )}
+              >
                 <div>
                   <div className="w-10 h-10 bg-surface-elevated border border-surface-border flex items-center justify-center text-cyan-neon mb-4">
                     <GraduationCap className="w-5 h-5" />
@@ -736,7 +844,18 @@ export function HorizontalExperience() {
               </div>
 
               {/* Entity 3 */}
-              <div className="p-6 bg-surface border border-surface-border hover:border-cyan-electric/50 transition-colors flex flex-col justify-between editorial-box">
+              <div
+                onPointerEnter={() => setActiveEcosystemNode("companies")}
+                onPointerLeave={() => setActiveEcosystemNode(null)}
+                className={cn(
+                  "p-6 bg-surface border transition-all duration-200 flex flex-col justify-between editorial-box",
+                  activeEcosystemNode && activeEcosystemNode !== "companies"
+                    ? "border-surface-border opacity-50"
+                    : activeEcosystemNode === "companies"
+                      ? "border-cyan-electric/70"
+                      : "border-surface-border hover:border-cyan-electric/50"
+                )}
+              >
                 <div>
                   <div className="w-10 h-10 bg-surface-elevated border border-surface-border flex items-center justify-center text-cyan-electric mb-4">
                     <Building2 className="w-5 h-5" />
@@ -757,7 +876,18 @@ export function HorizontalExperience() {
               </div>
 
               {/* Entity 4 */}
-              <div className="p-6 bg-surface border border-surface-border hover:border-cyan-electric/50 transition-colors flex flex-col justify-between editorial-box">
+              <div
+                onPointerEnter={() => setActiveEcosystemNode("communities")}
+                onPointerLeave={() => setActiveEcosystemNode(null)}
+                className={cn(
+                  "p-6 bg-surface border transition-all duration-200 flex flex-col justify-between editorial-box",
+                  activeEcosystemNode && activeEcosystemNode !== "communities"
+                    ? "border-surface-border opacity-50"
+                    : activeEcosystemNode === "communities"
+                      ? "border-cyan-electric/70"
+                      : "border-surface-border hover:border-cyan-electric/50"
+                )}
+              >
                 <div>
                   <div className="w-10 h-10 bg-surface-elevated border border-surface-border flex items-center justify-center text-cyan-neon mb-4">
                     <Users2 className="w-5 h-5" />
@@ -817,12 +947,15 @@ export function HorizontalExperience() {
                 </Badge>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight uppercase leading-[1.05]">
-                READY TO BUILD TOGETHER?
+              <h2 className="kinetic-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight uppercase leading-[1.05]">
+                <span className="kinetic-word">LET&apos;S</span>{" "}
+                <span className="kinetic-word">BUILD</span>{" "}
+                <span className="kinetic-word">SOMETHING</span>{" "}
+                <span className="kinetic-word">TOGETHER.</span>
               </h2>
 
               <p className="text-sm sm:text-base md:text-lg text-offwhite-300 max-w-2xl leading-relaxed">
-                Whether you are organizing a collegiate hackathon, seeking tech sponsors, or building a developer community, we are ready to collaborate.
+                Have an event, partnership idea, or community initiative? Let&apos;s connect.
               </p>
             </div>
 
@@ -842,13 +975,17 @@ export function HorizontalExperience() {
                   </p>
                 </div>
 
-                <div className="pt-6">
+                <div
+                  className="magnetic-cta-wrap w-full pt-6 sm:w-auto"
+                  onPointerMove={handleMagneticMove}
+                  onPointerLeave={resetMagnetic}
+                >
                   <Button
                     href="/collaborate"
                     variant="primary"
                     size="lg"
                     showArrow
-                    className="w-full sm:w-auto"
+                    className="magnetic-target w-full sm:w-auto"
                   >
                     Start Collaboration
                   </Button>
@@ -1003,6 +1140,7 @@ export function HorizontalExperience() {
                         : "bg-surface-elevated/60 border-surface-border text-offwhite-300 hover:border-white/30 hover:text-white"
                     )}
                     aria-label={`Jump to ${panel.label}`}
+                    aria-current={isActive ? "step" : undefined}
                   >
                     <span
                       className={cn(
