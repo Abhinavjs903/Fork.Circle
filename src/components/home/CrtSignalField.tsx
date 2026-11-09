@@ -54,24 +54,15 @@ export default function CrtSignalField() {
     };
   }, []);
 
-  const navigate = (index: number, id: string) => {
-    window.dispatchEvent(new CustomEvent("fluxon-nav", { detail: { index, id } }));
-    window.history.replaceState(null, "", `#${id}`);
-  };
-
   return (
-    <nav ref={fieldRef} className="fx-crt-field" aria-label="Explore FLUXON sections" data-paused="false">
+    <div ref={fieldRef} className="fx-crt-field" aria-hidden="true" data-paused="false">
       {SCREENS.map((screen) => (
-        <button
+        <div
           key={screen.id}
-          type="button"
           className={`fx-crt-screen ${screen.className}`}
           data-panels={screen.id}
           data-mode={screen.mode}
           data-depth={screen.depth}
-          onClick={() => navigate(screen.index, screen.id)}
-          aria-label={`Go to ${screen.id} section`}
-          title={`Explore ${screen.id}`}
         >
           <span className="fx-crt-screen__casing" aria-hidden="true" />
           <span className="fx-crt-screen__glass" aria-hidden="true">
@@ -87,9 +78,9 @@ export default function CrtSignalField() {
             <span className="fx-crt-screen__interference" />
           </span>
           <span className="fx-crt-screen__controls" aria-hidden="true"><i /><i /><b /></span>
-        </button>
+        </div>
       ))}
-      <div className="fx-crt-field__shade" aria-hidden="true" />
-    </nav>
+      <div className="fx-crt-field__shade" />
+    </div>
   );
 }
