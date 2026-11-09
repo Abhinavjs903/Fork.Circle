@@ -1968,7 +1968,7 @@ html[data-theme="light"] .fx-experience[data-active-panel="partner"] .fx-crt-scr
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.85fr);
   align-items: center;
-  gap: clamp(30px, 8vw, 110px);
+  gap: clamp(28px, 4vw, 64px);
 }
 
 .fx-team__intro h2 {
@@ -2662,7 +2662,7 @@ body {
 
 .fx-panel {
   padding-right: clamp(36px, 5vw, 88px);
-  padding-left: clamp(154px, 14vw, 222px);
+  padding-left: clamp(100px, 9.5vw, 150px);
   border-left: 0;
 }
 
@@ -2676,8 +2676,8 @@ body {
 }
 
 .fx-home {
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(28px, 4vw, 72px);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(24px, 3vw, 48px);
 }
 
 .fx-home__copy h1 {
@@ -2687,7 +2687,7 @@ body {
 }
 
 .fx-home__tagline {
-  margin-top: 23px;
+  margin: 18px 0;
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(12px, 1.25vw, 16px);
   letter-spacing: 0.19em;
@@ -2708,7 +2708,7 @@ body {
 }
 
 .fx-home__actions {
-  margin-top: 30px;
+  margin-top: 24px;
 }
 
 .fx-home__actions .fx-button--primary {
@@ -3038,10 +3038,10 @@ body {
 
 .fx-team__contact > a,
 .fx-team__socials > a {
-  padding: 10px 0;
+  padding: 12px 0;
   border: 0;
   border-bottom: 1px solid rgb(var(--theme-border) / 0.38);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .fx-team__contact > a:hover,
@@ -4491,13 +4491,13 @@ body {
   border: 4px solid #10141b;
   border-radius: 16% / 10%;
   background:
-    radial-gradient(ellipse at 48% 42%, rgb(var(--theme-accent) / 0.12), transparent 62%),
+    radial-gradient(ellipse at 48% 42%, rgb(var(--theme-accent) / 0.15), transparent 62%),
     linear-gradient(145deg, #080c13, #030508 75%);
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.13),
     inset 0 0 26px rgb(0 0 0 / 0.96),
     0 0 0 2px rgb(105 117 135 / 0.32),
-    0 0 14px rgb(var(--theme-accent) / 0.12);
+    0 0 14px rgb(var(--theme-accent) / 0.16);
 }
 .fx-crt-screen__content {
   inset: 0;
@@ -4522,10 +4522,10 @@ body {
 .fx-crt-screen__reflection {
   border-radius: inherit;
   background:
-    linear-gradient(128deg, rgb(255 255 255 / 0.16), transparent 22% 68%, rgb(var(--theme-accent) / 0.06)),
-    radial-gradient(ellipse at 82% 3%, rgb(255 255 255 / 0.13), transparent 42%);
+    linear-gradient(128deg, rgb(255 255 255 / 0.18), transparent 22% 68%, rgb(var(--theme-accent) / 0.06)),
+    radial-gradient(ellipse at 82% 3%, rgb(255 255 255 / 0.15), transparent 42%);
 }
-.fx-crt-screen__scanlines { opacity: 0.3; }
+.fx-crt-screen__scanlines { opacity: 0.32; }
 .fx-crt-screen__interference { opacity: 0.18; }
 .fx-crt-screen__controls {
   right: 5%;
@@ -4559,8 +4559,16 @@ body {
 .fx-crt-screen--communities { --crt-tilt: 1.5deg; top: -13%; left: 23%; width: clamp(260px, 27vw, 440px); }
 .fx-crt-screen--about { --crt-tilt: -1deg; top: 72%; left: 35%; width: clamp(230px, 22vw, 360px); }
 .fx-crt-screen--team { --crt-tilt: 2deg; top: 31%; left: 84%; width: clamp(240px, 24vw, 390px); }
-.fx-experience[data-active-panel] .fx-crt-screen { opacity: 0.19; }
+.fx-experience[data-active-panel] .fx-crt-screen { opacity: 0.24; }
 .fx-experience[data-active-panel] .fx-crt-screen__content { opacity: 0.82; }
+.fx-experience[data-active-panel="home"] .fx-crt-screen--home[data-panels~="home"],
+.fx-experience[data-active-panel="partner"] .fx-crt-screen--partner[data-panels~="partner"],
+.fx-experience[data-active-panel="communities"] .fx-crt-screen--communities[data-panels~="communities"],
+.fx-experience[data-active-panel="about"] .fx-crt-screen--about[data-panels~="about"],
+.fx-experience[data-active-panel="team"] .fx-crt-screen--team[data-panels~="team"] {
+  opacity: 0.34;
+  filter: brightness(1.08) saturate(1.08);
+}
 .fx-crt-screen[data-mode="static"] .fx-crt-screen__glass::after {
   content: "";
   position: absolute;

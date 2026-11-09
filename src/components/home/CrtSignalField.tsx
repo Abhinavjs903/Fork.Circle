@@ -37,11 +37,7 @@ export default function CrtSignalField() {
   useEffect(() => {
     const field = fieldRef.current;
     if (!field) return;
-    const reducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-
-    // Keep the CRT field idle until the intro exits; this avoids animating hidden screens during startup.\n    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     let pointerX = 0;
     let pointerY = 0;
@@ -58,10 +54,8 @@ export default function CrtSignalField() {
 
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" || reducedMotion || frame) return;
-      // Doubled from 18px to 36px for a stronger horizontal cursor parallax.
-pointerX = (event.clientX / window.innerWidth - 0.5) * -36;
-      // Doubled from 13px to 26px for a stronger vertical cursor parallax.
-pointerY = (event.clientY / window.innerHeight - 0.5) * -26;
+      pointerX = (event.clientX / window.innerWidth - 0.5) * -12;
+      pointerY = (event.clientY / window.innerHeight - 0.5) * -8;
       frame = window.requestAnimationFrame(updatePointer);
     };
 
