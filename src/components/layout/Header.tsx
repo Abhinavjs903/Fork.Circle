@@ -7,14 +7,6 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 
-const STORY_NAV = [
-  { label: "Home", id: "home", num: "01" },
-  { label: "Partner", id: "partner", num: "02" },
-  { label: "Communities", id: "communities", num: "03" },
-  { label: "About", id: "about", num: "04" },
-  { label: "Team", id: "team", num: "05" },
-];
-
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
