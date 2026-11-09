@@ -4225,3 +4225,42 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .fx-crt-screen__progress i { animation: none; width: 65%; }
 }
+
+
+/* Final layering: CRTs remain visible behind content, never above it. */
+.fx-crt-field { z-index: 0; pointer-events: none; }
+.fx-experience__track { z-index: 1; }
+.fx-panel__inner { position: relative; z-index: 2; }
+.fx-crt-screen { pointer-events: none; cursor: default; opacity: 0.34; }
+.fx-crt-screen--home { top: 5%; left: 67%; width: clamp(260px, 29vw, 450px); }
+.fx-crt-screen--partner { top: 61%; left: 4%; width: clamp(220px, 23vw, 350px); }
+.fx-crt-screen--communities { top: 66%; left: 70%; width: clamp(220px, 24vw, 370px); }
+.fx-crt-screen--about { top: -9%; left: 20%; width: clamp(190px, 21vw, 320px); }
+.fx-crt-screen--team { top: 31%; left: -8%; width: clamp(200px, 22vw, 340px); }
+.fx-experience[data-active-panel="home"] .fx-crt-screen--home,
+.fx-experience[data-active-panel="partner"] .fx-crt-screen--partner,
+.fx-experience[data-active-panel="communities"] .fx-crt-screen--communities,
+.fx-experience[data-active-panel="about"] .fx-crt-screen--about,
+.fx-experience[data-active-panel="team"] .fx-crt-screen--team {
+  opacity: 0.52;
+  filter: brightness(1.12);
+}
+.fx-crt-field__shade {
+  background:
+    linear-gradient(90deg, rgb(var(--theme-canvas) / 0.08), transparent 30% 70%, rgb(var(--theme-canvas) / 0.08)),
+    linear-gradient(180deg, rgb(var(--theme-canvas) / 0.08), transparent 24% 76%, rgb(var(--theme-canvas) / 0.18)),
+    radial-gradient(ellipse at center, transparent 25%, rgb(var(--theme-canvas) / 0.25) 100%);
+}
+.fx-crt-screen__content { opacity: 0.9; }
+.fx-crt-screen__casing { pointer-events: none; }
+.fx-home__copy,
+.fx-section-heading,
+.fx-partner__layout,
+.fx-communities__layout,
+.fx-about,
+.fx-team { position: relative; z-index: 2; }
+.fx-community-actions { display: none !important; }
+@media (max-width: 1023px) {
+  .fx-crt-field { z-index: 0; }
+  .fx-crt-screen { opacity: 0.2; }
+}
