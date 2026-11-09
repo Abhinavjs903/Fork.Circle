@@ -30,18 +30,23 @@ export default function CrtIntro() {
       setIsVisible(false);
       setIsLeaving(false);
       setIsSkipping(false);
+      // Resume background motion only after the intro has fully exited.
+      document.documentElement.classList.remove("fluxon-intro-active");
     }, skip ? 500 : 250);
   }, []);
 
   useEffect(() => {
     if (didStartRef.current) return;
     didStartRef.current = true;
+    // Pause decorative CRT screens while the intro overlay is in the foreground.
+    document.documentElement.classList.add("fluxon-intro-active");
 
     // The intro is rendered in the initial HTML so it covers the page before
     // hydration. Returning visitors are released immediately after this check.
     try {
       if (window.sessionStorage.getItem(SESSION_KEY)) {
         setIsVisible(false);
+        document.documentElement.classList.remove("fluxon-intro-active");
         return;
       }
       window.sessionStorage.setItem(SESSION_KEY, "true");
@@ -62,6 +67,7 @@ export default function CrtIntro() {
       window.cancelAnimationFrame(focusFrame);
       if (finishTimerRef.current) clearTimeout(finishTimerRef.current);
       if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
+      document.documentElement.classList.remove("fluxon-intro-active");
     };
   }, [finishIntro]);
 
