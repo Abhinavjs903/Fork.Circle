@@ -60,7 +60,7 @@ const requiredFields: (keyof FormFields)[] = [
 export default function PartnershipEnquiryForm() {
   const [fields, setFields] = useState(initialFields);
   const [errors, setErrors] = useState<Partial<Record<keyof FormFields, string>>>({});
-  const [notice, setNotice] = useState(false);
+  const [notice, setNotice] = useState(false);\n  const [referenceId, setReferenceId] = useState<string | null>(null);\n  const [submissionError, setSubmissionError] = useState<string | null>(null);\n  const [isSubmitting, setIsSubmitting] = useState(false);
   const pendingValidationFocus = useRef(false);
 
   useEffect(() => {
@@ -72,10 +72,10 @@ export default function PartnershipEnquiryForm() {
   const updateField = (name: keyof FormFields, value: string) => {
     setFields((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined }));
-    setNotice(false);
+    setNotice(false);\n    setReferenceId(null);\n    setSubmissionError(null);
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors: Partial<Record<keyof FormFields, string>> = {};
 
@@ -300,8 +300,8 @@ export default function PartnershipEnquiryForm() {
 
       <div className="fx-form__footer">
         <p>Enquiries will be reviewed by the FLUXON team. Support is not guaranteed.</p>
-        <button className="fx-button fx-button--primary" type="submit">
-          Prepare Enquiry <ArrowUpRight aria-hidden="true" />
+        <button className="fx-button fx-button--primary" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "SENDING..." : "SUBMIT ENQUIRY"} <ArrowUpRight aria-hidden="true" />
         </button>
       </div>
     </form>

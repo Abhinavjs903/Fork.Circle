@@ -112,7 +112,7 @@ export function CollaborationForm() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, source: "collaborate" }),
       });
 
       const result = await response.json();
