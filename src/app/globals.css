@@ -4264,3 +4264,11 @@ body {
   .fx-crt-field { z-index: 0; }
   .fx-crt-screen { opacity: 0.2; }
 }
+
+@media (max-width: 1023px) {
+  .fx-crt-screen--home { top: 15%; left: 52%; width: 52vw; }
+  .fx-crt-screen--partner { top: 59%; left: 1%; width: 42vw; }
+  .fx-crt-screen--communities { top: 70%; left: 66%; width: 42vw; }
+  .fx-crt-screen--about { top: -5%; left: 15%; width: 38vw; }
+  .fx-crt-screen--team { top: 33%; left: -12%; width: 38vw; }
+}
