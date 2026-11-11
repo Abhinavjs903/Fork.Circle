@@ -202,10 +202,10 @@ export default function SponsorshipExperience() {
           : "auto";
 
       if (track && window.innerWidth >= 1024) {
-        track.scrollTo({
-          left: boundedIndex * track.clientWidth,
-          behavior,
-        });
+        // Use the actual panel position instead of index * viewport width.
+        // This stays aligned when borders, zoom, or responsive sizing change.
+        const target = track.querySelector<HTMLElement>(`#${panel.id}`);
+        if (target) track.scrollTo({ left: target.offsetLeft, behavior });
       } else {
         document.getElementById(panel.id)?.scrollIntoView({ behavior });
       }
@@ -362,16 +362,25 @@ export default function SponsorshipExperience() {
 
     const updateActivePanel = () => {
       if (window.innerWidth < 1024) return;
-      const index = Math.round(track.scrollLeft / track.clientWidth);
-      if (index !== activeIndexRef.current) publishActivePanel(index);
+      const panels = Array.from(track.querySelectorAll<HTMLElement>(".fx-panel"));
+      let nearestIndex = 0;
+      let nearestDistance = Number.POSITIVE_INFINITY;
+      panels.forEach((panel, index) => {
+        const distance = Math.abs(panel.offsetLeft - track.scrollLeft);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearestIndex = index;
+        }
+      });
+      if (nearestIndex !== activeIndexRef.current) publishActivePanel(nearestIndex);
     };
 
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
-        track.scrollTo({
-          left: activeIndexRef.current * track.clientWidth,
-          behavior: "auto",
-        });
+        const panel = track.querySelector<HTMLElement>(
+          `#${PANELS[activeIndexRef.current]?.id}`
+        );
+        if (panel) track.scrollTo({ left: panel.offsetLeft, behavior: "auto" });
       }
     };
 
