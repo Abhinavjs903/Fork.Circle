@@ -4783,3 +4783,122 @@ html[data-theme="light"] .retro-room-background__image {
   .retro-room-background__image--active { opacity: 0.44; }
   .retro-room-background__image--previous { opacity: 0; }
 }
+
+
+/* Final desktop polish: keep room artwork continuous during section changes. */
+.retro-room-background__image {
+  background-color: #080807;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  will-change: opacity;
+}
+
+.retro-room-background__image--active {
+  animation: fluxon-room-crossfade-in 760ms ease-in-out both;
+}
+
+.retro-room-background__image--previous {
+  animation: fluxon-room-crossfade-out 760ms ease-in-out both;
+}
+
+@keyframes fluxon-room-crossfade-in {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* The new image is layered above the outgoing image and fades up to full strength. */
+.retro-room-background__image--active {
+  animation-name: fluxon-room-crossfade-in;
+}
+
+/* Active artwork stays fully visible; previous layer is the one that fades away. */
+.retro-room-background__image--active {
+  opacity: 1;
+  animation: none;
+}
+
+.retro-room-background__image--previous {
+  opacity: 0;
+  animation: fluxon-room-crossfade-out 760ms ease-in-out both;
+}
+
+@keyframes fluxon-room-crossfade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (min-width: 1024px) {
+  .fx-experience {
+    height: 100svh;
+    min-height: 100svh;
+  }
+
+  .fx-experience__track {
+    height: 100svh;
+    min-height: 100svh;
+    align-items: stretch;
+  }
+
+  .fx-panel {
+    height: 100svh;
+    min-height: 100svh;
+    align-items: center;
+    padding-top: clamp(52px, 7vh, 76px);
+    padding-bottom: clamp(52px, 7vh, 76px);
+  }
+
+  .fx-panel--home .fx-panel__inner {
+    min-height: min(720px, calc(100svh - 104px));
+    display: flex;
+    align-items: center;
+  }
+
+  .fx-home {
+    width: 100%;
+  }
+
+  .fx-home__copy {
+    max-width: 650px;
+  }
+
+  .fx-home__copy h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(72px, 8.2vw, 122px);
+    font-weight: 780;
+    letter-spacing: -0.075em;
+    line-height: 0.9;
+  }
+
+  .fx-home__tagline {
+    margin: 16px 0 18px;
+    font-size: clamp(14px, 1.15vw, 17px);
+    letter-spacing: 0.105em;
+    line-height: 1.45;
+  }
+
+  .fx-home__description {
+    max-width: 570px;
+    font-size: clamp(20px, 1.65vw, 25px);
+    line-height: 1.38;
+    letter-spacing: -0.025em;
+  }
+
+  .fx-home__supporting {
+    max-width: 540px;
+    margin-top: 12px;
+    font-size: clamp(13px, 0.98vw, 15px);
+    line-height: 1.65;
+  }
+
+  .fx-home__actions {
+    margin-top: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-room-background__image--previous {
+    animation: none;
+    opacity: 0;
+  }
+}
