@@ -4935,3 +4935,57 @@ html[data-theme="light"] .retro-room-background__image {
     opacity: 0;
   }
 }
+
+
+/* Readability pass — increase functional UI text without enlarging decorative CRT labels. */
+@media (min-width: 1024px) {
+  .fx-button {
+    min-height: 48px;
+    padding-inline: 20px;
+    font-size: 12px;
+    letter-spacing: 0.085em;
+  }
+
+  .fx-top-cta {
+    min-height: 44px;
+    padding-inline: 18px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .fx-theme-toggle {
+    min-height: 38px;
+    padding-inline: 12px;
+    font-size: 11px;
+  }
+
+  .fx-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+
+  .fx-home__note {
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  .fx-support-card p {
+    font-size: clamp(13px, 0.95vw, 14px);
+    line-height: 1.6;
+  }
+
+  .fx-form__field {
+    font-size: 12px;
+  }
+
+  .fx-community-actions li,
+  .fx-company-value__grid > div {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .fx-team__links a,
+  .fx-team__social a {
+    font-size: 12px;
+  }
+}
