@@ -88,7 +88,7 @@ export default function PartnershipEnquiryForm() {
 
     if (
       fields.email.trim() &&
-      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(fields.email.trim())
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())
     ) {
       nextErrors.email = "Enter a valid email address.";
     }
