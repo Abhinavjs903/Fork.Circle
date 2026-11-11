@@ -229,7 +229,8 @@ export default function SponsorshipExperience() {
         window.innerWidth < 1024 ||
         event.ctrlKey ||
         event.shiftKey ||
-        Math.abs(event.deltaX) > Math.abs(event.deltaY)
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
+        Math.abs(event.deltaY) < 1
       ) {
         return;
       }
@@ -244,15 +245,26 @@ export default function SponsorshipExperience() {
       }
 
       const direction = event.deltaY > 0 ? 1 : -1;
-      const panel = target instanceof HTMLElement
-        ? target.closest<HTMLElement>(".fx-panel-scroll")
-        : null;
-      if (
-        panel &&
-        (direction < 0
-          ? panel.scrollTop > 0
-          : panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1)
-      ) {
+      const hoveredPanel =
+        target instanceof HTMLElement
+          ? target.closest<HTMLElement>(".fx-panel-scroll")
+          : null;
+      const activePanel = track.querySelector<HTMLElement>(
+        `#${PANELS[activeIndexRef.current]?.id}`
+      );
+      const panel = hoveredPanel ?? activePanel;
+      if (!panel) return;
+
+      // Let the panel consume vertical movement until it reaches the relevant edge.
+      const maxScrollTop = Math.max(0, panel.scrollHeight - panel.clientHeight);
+      const atTop = panel.scrollTop <= 1;
+      const atBottom = panel.scrollTop >= maxScrollTop - 1;
+      const canScrollInside =
+        maxScrollTop > 1 && (direction < 0 ? !atTop : !atBottom);
+
+      if (canScrollInside) {
+        wheelAmount = 0;
+        if (resetTimer) clearTimeout(resetTimer);
         return;
       }
 
@@ -266,15 +278,15 @@ export default function SponsorshipExperience() {
       if (resetTimer) clearTimeout(resetTimer);
       resetTimer = setTimeout(() => {
         wheelAmount = 0;
-      }, 160);
+      }, 180);
 
-      if (Math.abs(wheelAmount) >= 38) {
+      if (Math.abs(wheelAmount) >= 55) {
         locked = true;
         wheelAmount = 0;
         navigateToPanel(nextIndex);
         unlockTimer = setTimeout(() => {
           locked = false;
-        }, 520);
+        }, 720);
       }
     };
 
@@ -297,18 +309,37 @@ export default function SponsorshipExperience() {
         return;
       }
 
-      if (["ArrowRight", "ArrowDown", "PageDown"].includes(event.key)) {
+      if (event.key === "ArrowRight") {
         event.preventDefault();
         navigateToPanel(activeIndexRef.current + 1);
-      } else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key)) {
+        return;
+      }
+      if (event.key === "ArrowLeft") {
         event.preventDefault();
         navigateToPanel(activeIndexRef.current - 1);
-      } else if (event.key === "Home") {
-        event.preventDefault();
-        navigateToPanel(0);
-      } else if (event.key === "End") {
-        event.preventDefault();
-        navigateToPanel(PANELS.length - 1);
+        return;
+      }
+
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp"].includes(event.key)) {
+        const panel = trackRef.current?.querySelector<HTMLElement>(
+          `#${PANELS[activeIndexRef.current]?.id}`
+        );
+        if (!panel) return;
+        const maxScrollTop = Math.max(0, panel.scrollHeight - panel.clientHeight);
+        const atTop = panel.scrollTop <= 1;
+        const atBottom = panel.scrollTop >= maxScrollTop - 1;
+        const movingDown = event.key === "ArrowDown" || event.key === "PageDown";
+        const atEdge = movingDown ? atBottom : atTop;
+
+        // Native keyboard scrolling stays inside tall panels; only the edge
+        // hands navigation over to the horizontal section track.
+        if (atEdge && maxScrollTop > 1) {
+          event.preventDefault();
+          navigateToPanel(activeIndexRef.current + (movingDown ? 1 : -1));
+        } else if (maxScrollTop <= 1) {
+          event.preventDefault();
+          navigateToPanel(activeIndexRef.current + (movingDown ? 1 : -1));
+        }
       }
     };
 
