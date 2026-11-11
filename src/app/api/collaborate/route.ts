@@ -1,100 +1,107 @@
+import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
-import { siteConfig } from "@/config/site";
+import { supabase } from "@/lib/supabase/server";
 
-export interface CollaborationRequestBody {
-  fullName: string;
-  email: string;
-  organization: string;
-  role: string;
-  collaborationType: string;
-  eventName: string;
-  expectedDate?: string;
-  estimatedAudience?: string;
-  message: string;
-}
+export const runtime = "nodejs";
+
+type InquiryPayload = {
+  fullName?: unknown;
+  email?: unknown;
+  organisation?: unknown;
+  organization?: unknown;
+  role?: unknown;
+  collaborationType?: unknown;
+  eventName?: unknown;
+  eventDate?: unknown;
+  expectedDate?: unknown;
+  audienceSize?: unknown;
+  estimatedAudience?: unknown;
+  requirements?: unknown;
+  message?: unknown;
+};
+
+const asText = (value: unknown) =>
+  typeof value === "string" ? value.trim() : "";
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as CollaborationRequestBody;
+    const body = (await request.json()) as InquiryPayload;
+
+    const fullName = asText(body.fullName);
+    const email = asText(body.email).toLowerCase();
+    const organisation = asText(body.organisation ?? body.organization);
+    const role = asText(body.role);
+    const collaborationType = asText(body.collaborationType);
+    const eventName = asText(body.eventName) || null;
+    const requirements = asText(body.requirements) || asText(body.message);
+    const additionalMessage =
+      body.requirements !== undefined ? asText(body.message) || null : null;
+
+    // The database column is DATE; free-text dates such as "Q4" are not valid dates.
+    const rawDate = asText(body.eventDate ?? body.expectedDate);
+    const expectedEventDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+      ? rawDate
+      : null;
+
+    const rawAudience = asText(body.audienceSize ?? body.estimatedAudience);
+    const estimatedAudience = rawAudience ? Number(rawAudience) : null;
 
     const errors: Record<string, string> = {};
-
-    if (!body.fullName || body.fullName.trim().length < 2) {
-      errors.fullName = "Full name must be at least 2 characters.";
+    if (fullName.length < 2) errors.fullName = "Enter your full name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errors.email = "Enter a valid email address.";
+    }
+    if (organisation.length < 2) errors.organisation = "Enter your organisation.";
+    if (role.length < 2) errors.role = "Enter your role.";
+    if (!collaborationType) errors.collaborationType = "Select a collaboration type.";
+    if (requirements.length < 15) {
+      errors.requirements = "Please describe your requirements (at least 15 characters).";
+    }
+    if (rawAudience && (!Number.isSafeInteger(estimatedAudience) || (estimatedAudience ?? 0) < 1)) {
+      errors.audienceSize = "Audience size must be a positive whole number.";
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!body.email || !emailRegex.test(body.email)) {
-      errors.email = "Please provide a valid email address.";
-    }
-
-    if (!body.organization || body.organization.trim().length < 2) {
-      errors.organization = "Please provide your organization, company, or college name.";
-    }
-
-    if (!body.role || body.role.trim().length < 2) {
-      errors.role = "Please specify your role.";
-    }
-
-    if (
-      !body.collaborationType ||
-      !siteConfig.collaborationTypes.includes(
-        body.collaborationType as (typeof siteConfig.collaborationTypes)[number]
-      )
-    ) {
-      errors.collaborationType = "Please select a valid collaboration type.";
-    }
-
-    if (!body.eventName || body.eventName.trim().length < 2) {
-      errors.eventName = "Please provide your event or initiative name.";
-    }
-
-    if (!body.message || body.message.trim().length < 15) {
-      errors.message =
-        "Please provide brief details about your collaboration requirements (at least 15 characters).";
-    }
-
-    if (Object.keys(errors).length > 0) {
+    if (Object.keys(errors).length) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Validation failed. Please check the required fields.",
-          errors,
-        },
+        { success: false, message: "Please check the submitted fields.", errors },
         { status: 400 }
       );
     }
 
-    // Generate unique inquiry reference code
-    const timestamp = Date.now().toString(36).toUpperCase();
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const referenceId = `FLX-${timestamp}-${randomSuffix}`;
-
-    // Log the validated inquiry for backend/observability integration
-    console.info(`[FLUXON INQUIRY RECEIVED] [${referenceId}]`, {
-      ...body,
-      receivedAt: new Date().toISOString(),
+    const referenceId = `FLX-${randomUUID().slice(0, 8).toUpperCase()}`;
+    const { error } = await supabase.from("inquiries").insert({
+      reference_id: referenceId,
+      full_name: fullName,
+      email,
+      organisation,
+      role,
+      collaboration_type: collaborationType,
+      event_name: eventName,
+      expected_event_date: expectedEventDate,
+      estimated_audience: estimatedAudience,
+      requirements,
+      additional_message: additionalMessage,
+      status: "new",
     });
+
+    if (error) {
+      console.error("[FLUXON INQUIRY INSERT ERROR]", error);
+      return NextResponse.json(
+        { success: false, message: "We could not save your enquiry. Please try again." },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({
       success: true,
       referenceId,
-      message:
-        "Your collaboration request has been received by the FLUXON Ecosystem team. We will review your requirements and reach out via email within 48 hours.",
-      submittedData: {
-        fullName: body.fullName,
-        organization: body.organization,
-        collaborationType: body.collaborationType,
-      },
+      message: "Your enquiry has been received. The FLUXON team will review it and contact you.",
     });
   } catch (error) {
     console.error("[FLUXON INQUIRY ERROR]", error);
     return NextResponse.json(
-      {
-        success: false,
-        message: "An unexpected error occurred while processing your request. Please try again or email us directly.",
-      },
-      { status: 500 }
+      { success: false, message: "Invalid request or unexpected server error." },
+      { status: 400 }
     );
   }
 }
