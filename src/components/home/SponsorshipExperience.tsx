@@ -99,7 +99,7 @@ const COMPANY_BENEFITS = [
 const COMMUNITY_TYPES = [
   {
     number: "01",
-    title: "Student Developer Communities",
+    title: "Communities",
     icon: Code2,
     description: "Share skills, projects and opportunities.",
   },
@@ -455,10 +455,7 @@ export default function SponsorshipExperience() {
                   Explore FLUXON <ArrowRight aria-hidden="true" />
                 </button>
               </div>
-              <p className="fx-home__note">
-                We facilitate discovery and introductions; support is not
-                guaranteed.
-              </p>
+              
             </div>
             <div className="fx-home__visual">
               <EcosystemNetwork variant="home" />

@@ -24,7 +24,7 @@ const HOME_NODES: NetworkNode[] = [
 ];
 
 const COMMUNITY_NODES: NetworkNode[] = [
-  { id: "student-developers", label: "Student developer communities", x: 10, y: 49, kind: "partner" },
+  { id: "student-developers", label: "Communities", x: 10, y: 49, kind: "partner" },
   { id: "hackathons", label: "Hackathon communities", x: 31, y: 14, kind: "partner" },
   { id: "fluxon", label: "FLUXON", x: 50, y: 49, kind: "core" },
   { id: "technical-societies", label: "College technical societies", x: 69, y: 14, kind: "partner" },
@@ -136,7 +136,7 @@ export default function EcosystemNetwork({
 
       <p className="fx-network__caption">
         {variant === "home"
-          ? "Hover or focus a node to explore the connections."
+          ? "A shared network for hackathon sponsorships and partnerships."
           : "A shared network for ideas, people and opportunities."}
       </p>
     </div>
