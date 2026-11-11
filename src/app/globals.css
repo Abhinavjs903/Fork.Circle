@@ -4445,19 +4445,20 @@ body {
 .retro-room-background::before {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   content: "";
   background-image: url("/images/Home.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.58;
+  opacity: 0.44;
 }
 
 /* Static scanlines stay restrained to avoid unnecessary visual noise. */
 .retro-room-static {
   position: absolute;
   inset: 0;
+  z-index: 1;
   opacity: 0.055;
   background: repeating-linear-gradient(
     to bottom,
@@ -4471,6 +4472,7 @@ body {
 .retro-room-vignette {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background:
     linear-gradient(90deg, rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.22) 52%, rgba(0, 0, 0, 0.44)),
     linear-gradient(180deg, rgba(0, 0, 0, 0.16), transparent 38%, rgba(0, 0, 0, 0.3));
