@@ -4902,3 +4902,36 @@ html[data-theme="light"] .retro-room-background__image {
     opacity: 0;
   }
 }
+
+
+/* True image-to-image dissolve: outgoing image remains visible underneath. */
+.retro-room-background__image--active {
+  opacity: 1;
+  animation: fluxon-room-crossfade-in 760ms ease-in-out both;
+}
+
+.retro-room-background__image--previous {
+  opacity: 0;
+  animation: fluxon-room-crossfade-out 760ms ease-in-out both;
+}
+
+@keyframes fluxon-room-crossfade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fluxon-room-crossfade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-room-background__image--active {
+    animation: none;
+    opacity: 1;
+  }
+  .retro-room-background__image--previous {
+    animation: none;
+    opacity: 0;
+  }
+}
