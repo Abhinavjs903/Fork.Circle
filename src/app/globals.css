@@ -4641,3 +4641,116 @@ html[data-theme="light"] .retro-room-vignette {
   .fx-community-type h3 { max-width: 225px; }
 }
 
+
+
+/* FLUXON section-specific room backdrops: cross-fade instead of swapping abruptly. */
+.retro-room-background::before {
+  display: none;
+}
+
+.retro-room-background__image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0;
+  transition: opacity 680ms ease;
+  will-change: opacity;
+}
+
+.retro-room-background__image--active {
+  opacity: 0.44;
+}
+
+.retro-room-background__image--previous {
+  opacity: 0.44;
+}
+
+.retro-room-static {
+  z-index: 1;
+}
+
+.retro-room-vignette {
+  z-index: 2;
+}
+
+html[data-theme="light"] .retro-room-background__image {
+  display: none;
+}
+
+/* Desktop type scale: make supporting content readable without competing with titles. */
+@media (min-width: 1024px) {
+  .fx-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.19em;
+  }
+
+  .fx-section-heading h2 {
+    font-size: clamp(42px, 4.1vw, 64px);
+    line-height: 0.99;
+  }
+
+  .fx-section-heading > p {
+    font-size: clamp(14px, 1.05vw, 16px);
+    line-height: 1.65;
+  }
+
+  .fx-support-card h3 {
+    font-size: clamp(16px, 1.25vw, 19px);
+    line-height: 1.25;
+  }
+
+  .fx-support-card p {
+    font-size: clamp(11px, 0.86vw, 13px);
+    line-height: 1.55;
+  }
+
+  .fx-form__field {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .fx-form__control {
+    min-height: 40px;
+    font-size: 14px;
+  }
+
+  .fx-community-type h3 {
+    font-size: clamp(16px, 1.2vw, 18px);
+    line-height: 1.25;
+  }
+
+  .fx-community-type p {
+    font-size: clamp(12px, 0.9vw, 14px);
+    line-height: 1.55;
+  }
+
+  .fx-community-actions li,
+  .fx-company-value__grid > div {
+    font-size: 12px;
+  }
+
+  .fx-team__intro > p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+
+/* Keep snap targets aligned to their measured panel positions during smooth scroll. */
+.fx-experience__track {
+  scroll-padding-inline: 0;
+  scroll-snap-type: x mandatory;
+}
+
+.fx-panel {
+  box-sizing: border-box;
+  scroll-margin-inline: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-room-background__image {
+    transition: none;
+  }
+}
