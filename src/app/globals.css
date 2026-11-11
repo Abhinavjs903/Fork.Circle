@@ -3,18 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --theme-canvas: 7 8 11;
-  --theme-surface: 13 15 22;
-  --theme-elevated: 18 22 34;
-  --theme-subtle: 22 27 41;
-  --theme-border: 31 38 57;
-  --theme-border-subtle: 23 29 43;
-  --theme-accent: 0 220 232;
-  --theme-accent-alt: 0 225 198;
-  --theme-accent-dim: 8 145 178;
-  --theme-text: 244 245 247;
-  --theme-secondary: 229 231 235;
-  --theme-muted: 161 171 185;
+  --theme-canvas: 8 9 11;
+  --theme-surface: 14 16 20;
+  --theme-elevated: 20 23 28;
+  --theme-subtle: 25 29 35;
+  --theme-border: 35 40 49;
+  --theme-border-subtle: 24 28 34;
+  --theme-accent: 0 220 238;
+  --theme-accent-alt: 35 215 225;
+  --theme-accent-dim: 0 140 170;
+  --theme-text: 242 245 247;
+  --theme-secondary: 215 220 226;
+  --theme-muted: 145 153 163;
   --background: rgb(var(--theme-canvas));
   --foreground: rgb(var(--theme-text));
   --cyan-accent: #00F2FE;
@@ -98,17 +98,17 @@ body {
   background-size: 24px 24px;
 }
 
-/* Glowing text and borders */
+/* Restrained text accents and borders */
 .text-cyan-glow {
-  text-shadow: 0 0 20px rgba(0, 242, 254, 0.45);
+  text-shadow: 0 0 12px rgba(0, 220, 238, 0.3);
 }
 
 .border-cyan-glow {
-  box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+  box-shadow: 0 0 10px rgba(0, 220, 238, 0.15);
 }
 
 .cyan-halo {
-  background: radial-gradient(circle at 50% 50%, rgba(0, 242, 254, 0.08) 0%, transparent 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(0, 220, 238, 0.03) 0%, transparent 70%);
 }
 
 /* Subtle corner tick accents for editorial cards */
@@ -1029,7 +1029,7 @@ html[data-theme="light"] .fx-experience[data-active-panel="partner"] .fx-crt-scr
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  background: rgb(var(--theme-canvas));
+  background: transparent;
   color: rgb(var(--theme-text));
   --fx-canvas: rgb(var(--theme-canvas));
   --fx-surface: rgb(var(--theme-surface));
@@ -1044,17 +1044,7 @@ html[data-theme="light"] .fx-experience[data-active-panel="partner"] .fx-crt-scr
 }
 
 .fx-experience__ambient {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 75% 48%, rgb(var(--theme-accent) / 0.08), transparent 38%),
-    linear-gradient(90deg, transparent 49.9%, rgb(var(--theme-border) / 0.32) 50%, transparent 50.1%),
-    linear-gradient(0deg, transparent 49.9%, rgb(var(--theme-border) / 0.22) 50%, transparent 50.1%);
-  background-size: auto, 72px 72px, 72px 72px;
-  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 80%, transparent);
-  opacity: 0.34;
+  display: none;
 }
 
 .fx-experience__track {
@@ -2438,18 +2428,18 @@ html[data-theme="light"] .fx-experience[data-active-panel="partner"] .fx-crt-scr
 
 /* FLUXON editorial identity */
 :root {
-  --theme-canvas: 5 8 13;
-  --theme-surface: 10 16 24;
-  --theme-elevated: 14 23 33;
-  --theme-subtle: 20 31 43;
-  --theme-border: 39 55 69;
-  --theme-border-subtle: 26 39 52;
+  --theme-canvas: 8 9 11;
+  --theme-surface: 14 16 20;
+  --theme-elevated: 20 23 28;
+  --theme-subtle: 25 29 35;
+  --theme-border: 35 40 49;
+  --theme-border-subtle: 24 28 34;
   --theme-accent: 0 220 238;
-  --theme-accent-alt: 48 235 242;
-  --theme-accent-dim: 0 139 173;
-  --theme-text: 244 248 250;
-  --theme-secondary: 207 218 225;
-  --theme-muted: 142 158 170;
+  --theme-accent-alt: 35 215 225;
+  --theme-accent-dim: 0 140 170;
+  --theme-text: 242 245 247;
+  --theme-secondary: 215 220 226;
+  --theme-muted: 145 153 163;
 }
 
 [data-theme="light"] {
@@ -2647,17 +2637,11 @@ body {
 }
 
 .fx-experience {
-  background:
-    radial-gradient(ellipse at 82% 48%, rgb(var(--theme-accent) / 0.045), transparent 36%),
-    rgb(var(--theme-canvas));
+  background: transparent;
 }
 
 .fx-experience__ambient {
-  background:
-    radial-gradient(ellipse at 75% 48%, rgb(var(--theme-accent) / 0.08), transparent 42%),
-    radial-gradient(ellipse at 22% 95%, rgb(var(--theme-accent) / 0.035), transparent 34%);
-  mask-image: none;
-  opacity: 0.8;
+  display: none;
 }
 
 .fx-panel {
@@ -3521,1078 +3505,1084 @@ body {
   transform: translateY(-2px);
 }
 
-.fx-crt-field {
-  position: absolute;
-  z-index: 0;
+/* ==========================================================================
+   FLUXON CRT SIGNAL ROOM — Cinematic Vintage Television Environment
+   ========================================================================== */
+
+.fx-signal-room {
+  position: fixed;
   inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
   pointer-events: none;
-  perspective: 1300px;
+  isolation: isolate;
+  background-color: #08090b;
+  background-image:
+    radial-gradient(ellipse at 50% 100%, #0d1015 0%, transparent 60%),
+    linear-gradient(180deg, #060709 0%, #090a0d 50%, #060709 100%);
+  transition: background-color 300ms ease;
 }
 
-.fx-experience__track {
+[data-theme="light"] .fx-signal-room {
+  background-color: rgb(var(--theme-canvas));
+  background-image:
+    radial-gradient(ellipse at 50% 100%, rgb(var(--theme-surface)) 0%, transparent 60%),
+    linear-gradient(180deg, rgb(var(--theme-canvas)) 0%, rgb(var(--theme-elevated)) 50%, rgb(var(--theme-canvas)) 100%);
+}
+
+/* Room Lighting: Warm amber / tungsten spotlighting & charcoal near-black backdrop */
+.fx-signal-room__lighting {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.fx-signal-room__base {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.35;
+}
+
+.fx-signal-room__amber-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.fx-signal-room__amber-glow--top-left {
+  top: -10%;
+  left: 15%;
+  width: 55vw;
+  height: 45vh;
+  background: radial-gradient(circle, rgba(245, 170, 65, 0.055) 0%, rgba(245, 150, 45, 0.02) 50%, transparent 75%);
+}
+
+.fx-signal-room__amber-glow--desk-right {
+  bottom: -5%;
+  right: 5%;
+  width: 48vw;
+  height: 48vh;
+  background: radial-gradient(circle, rgba(240, 160, 50, 0.045) 0%, rgba(220, 130, 30, 0.015) 55%, transparent 75%);
+}
+
+.fx-signal-room__amber-glow--ceiling-center {
+  top: -15%;
+  left: 45%;
+  width: 40vw;
+  height: 35vh;
+  background: radial-gradient(circle, rgba(255, 185, 80, 0.035) 0%, transparent 70%);
+}
+
+[data-theme="light"] .fx-signal-room__amber-glow {
+  opacity: 0.25;
+  mix-blend-mode: normal;
+}
+
+/* Ceiling architectural conduit */
+.fx-signal-room__conduit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(180deg, #2a2f38 0%, #15181e 60%, #0a0c0f 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  transform: translate3d(var(--parallax-x, 0px), 0, 0);
+  will-change: transform;
+}
+
+[data-theme="light"] .fx-signal-room__conduit {
+  background: linear-gradient(180deg, #c5ccd4 0%, #aab2bc 60%, #8e96a0 100%);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================================================
+   Room Physical Mounting: Cables, Shelves, Desks & Risers
+   ========================================================================== */
+
+.fx-signal-room__structures {
+  position: absolute;
+  inset: 0;
   z-index: 1;
+  pointer-events: none;
 }
 
-.fx-crt-screen {
+/* Hanging Cables */
+.fx-cable-drop {
   position: absolute;
-  width: clamp(210px, 26vw, 430px);
-  aspect-ratio: 1.53;
-  padding: 8px;
-  opacity: 0.16;
-  border: 1px solid rgb(var(--theme-accent) / 0.48);
-  background:
-    linear-gradient(145deg, rgb(var(--theme-text) / 0.1), transparent 25%),
-    linear-gradient(135deg, rgb(var(--theme-elevated) / 0.82), rgb(var(--theme-canvas) / 0.9));
-  box-shadow:
-    inset 0 1px 0 rgb(var(--theme-text) / 0.16),
-    inset 0 -12px 26px rgb(0 0 0 / 0.3),
-    0 25px 74px rgb(0 0 0 / 0.32),
-    0 0 38px rgb(var(--theme-accent) / 0.09);
-  transform:
-    translate3d(var(--screen-pointer-x, 0px), var(--screen-pointer-y, 0px), 0)
-    perspective(1000px)
-    rotateY(var(--screen-rotate-y, 0deg))
-    rotateZ(var(--screen-rotate-z, 0deg));
-  transform-style: preserve-3d;
-  transition: opacity 700ms ease, filter 700ms ease;
-  animation: fx-crt-float var(--screen-float-time, 24s) ease-in-out infinite alternate;
-  animation-delay: var(--screen-delay, 0s);
+  pointer-events: none;
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
+  will-change: transform;
 }
 
-.fx-crt-screen::before {
+.fx-cable-flange {
+  width: 32px;
+  height: 7px;
+  margin: 0 auto;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, #363d48 0%, #1d2127 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+.fx-cable-lines {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fx-cable-path {
+  fill: none;
+  stroke: #1e2229;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.7));
+}
+
+[data-theme="light"] .fx-cable-path {
+  stroke: #9ca6b2;
+}
+
+.fx-cable-drop--tv1 {
+  top: 0;
+  left: 26%;
+  width: 50px;
+  height: clamp(60px, 9vh, 120px);
+}
+
+.fx-cable-drop--tv2 {
+  top: 0;
+  left: 77%;
+  width: 40px;
+  height: clamp(50px, 8vh, 100px);
+}
+
+.fx-cable-drop--tv7 {
+  top: 0;
+  left: 91%;
+  width: 30px;
+  height: clamp(35px, 6vh, 75px);
+}
+
+/* Wall Shelves */
+.fx-room-shelf {
   position: absolute;
+  pointer-events: none;
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+.fx-shelf-plate {
+  height: 8px;
+  background: linear-gradient(180deg, #383f4a 0%, #1c2026 50%, #101216 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid #000;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+}
+
+.fx-shelf-bracket {
+  width: 16px;
+  height: 38px;
+  background: linear-gradient(135deg, transparent 48%, #20252c 50%, #15181d 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  margin-left: 24px;
+}
+
+.fx-room-shelf--left {
+  top: 61%;
+  left: -2%;
+  width: clamp(250px, 24vw, 380px);
+}
+
+.fx-room-shelf--high-left {
+  top: 29%;
+  left: 1%;
+  width: clamp(170px, 16vw, 250px);
+}
+
+/* Console Desk */
+.fx-room-desk {
+  position: absolute;
+  pointer-events: none;
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+.fx-room-desk--right {
+  top: 84%;
+  left: 62%;
+  width: 42vw;
+  height: 18vh;
+}
+
+.fx-desk-surface {
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(180deg, #343b46 0%, #20242b 60%, #121418 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+}
+
+.fx-desk-edge-trim {
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #181b21 0%, #424a57 50%, #181b21 100%);
+  border-bottom: 1px solid #000;
+}
+
+.fx-desk-cable-bundle {
+  width: 80px;
+  height: 60px;
+  margin-left: 60%;
+  border-left: 3px solid #14171d;
+  border-radius: 0 0 0 20px;
+  opacity: 0.6;
+}
+
+/* Console Riser */
+.fx-room-riser--bottom-left {
+  position: absolute;
+  top: 96%;
+  left: 4%;
+  width: 28vw;
+  height: 6vh;
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+.fx-riser-base {
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(180deg, #2c323a, #131519);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================================================
+   The CRT Television Physical Models (8 Distinct Vintage Units)
+   ========================================================================== */
+
+.fx-signal-room__screens {
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  right: 13%;
-  bottom: -6px;
-  left: 13%;
-  height: 6px;
-  border: 1px solid rgb(var(--theme-text) / 0.08);
-  border-top: 0;
-  background: linear-gradient(90deg, transparent, rgb(var(--theme-text) / 0.07), transparent);
-  content: "";
+  pointer-events: none;
 }
 
-.fx-crt-screen__glass {
+.fx-crt-tv {
+  position: absolute;
+  transform:
+    translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0)
+    perspective(1100px)
+    rotateX(var(--tv-rot-x, 0deg))
+    rotateY(var(--tv-rot-y, 0deg))
+    rotateZ(var(--tv-rot-z, 0deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: hidden;
+  opacity: 0.44;
+  filter: contrast(1.04) saturate(0.95);
+  transition: opacity 400ms ease, filter 400ms ease;
+}
+
+[data-theme="light"] .fx-crt-tv {
+  opacity: 0.13;
+  filter: contrast(0.96) saturate(0.65);
+}
+
+/* TV Antenna */
+.fx-crt-tv__antenna {
+  position: absolute;
+  top: -46px;
+  left: 45%;
+  width: 55px;
+  height: 48px;
+  pointer-events: none;
+}
+
+.fx-antenna-rod {
+  position: absolute;
+  bottom: 0;
+  width: 1.5px;
+  height: 46px;
+  background: linear-gradient(to top, #485260, #1c2026);
+  border-radius: 1px;
+}
+
+.fx-antenna-rod--left {
+  left: 20px;
+  transform-origin: bottom center;
+  transform: rotate(-24deg);
+}
+
+.fx-antenna-rod--right {
+  left: 26px;
+  transform-origin: bottom center;
+  transform: rotate(26deg);
+}
+
+.fx-antenna-base {
+  position: absolute;
+  bottom: -2px;
+  left: 17px;
+  width: 14px;
+  height: 6px;
+  border-radius: 4px 4px 0 0;
+  background: #171a20;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Ceiling Mount Yolk */
+.fx-crt-tv__mount-yolk {
+  position: absolute;
+  top: -16px;
+  left: 20%;
+  right: 20%;
+  height: 18px;
+  pointer-events: none;
+}
+
+.fx-mount-bar {
+  display: block;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(180deg, #404854, #1a1e24);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.fx-mount-pin {
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: -2px auto 0;
+  border-radius: 50%;
+  background: #505967;
+  border: 1px solid #000;
+}
+
+/* Thick Vintage Plastic Casing */
+.fx-crt-tv__casing {
+  position: relative;
+  display: flex;
+  padding: 11px 12px;
+  gap: 10px;
+  border-radius: 22px 24px 20px 20px / 18px 18px 22px 22px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, transparent 16%),
+    linear-gradient(155deg, #242932 0%, #181c22 36%, #0f1216 75%, #1f232b 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.22),
+    inset 0 -10px 22px rgba(0, 0, 0, 0.75),
+    0 22px 50px rgba(0, 0, 0, 0.72),
+    0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] .fx-crt-tv__casing {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.7) 0%, transparent 20%),
+    linear-gradient(155deg, #dce2e8 0%, #cbd2db 36%, #b5bdc7 75%, #c8d0da 100%);
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.15),
+    0 16px 36px rgba(0, 0, 0, 0.15);
+}
+
+/* Top Vents */
+.fx-crt-tv__casing-vents-top {
+  position: absolute;
+  top: 3px;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0 3px, transparent 3px 6px);
+  opacity: 0.8;
+}
+
+/* Rear Casing Extrusion */
+.fx-crt-tv__rear-casing {
+  position: absolute;
+  z-index: -1;
+  inset: -3% 6% -6% 6%;
+  border-radius: 26px;
+  background: #090b0e;
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.9);
+}
+
+/* Inset Screen Bezel */
+.fx-crt-tv__bezel {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 14px 14px 16px 16px;
+  background: linear-gradient(145deg, #090c0f 0%, #12161c 65%, #080a0d 100%);
+  border: 1.5px solid #050608;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] .fx-crt-tv__bezel {
+  background: linear-gradient(145deg, #8b94a0 0%, #9ca6b2 65%, #7e8793 100%);
+  border-color: #6a737f;
+}
+
+.fx-bezel-screw {
+  position: absolute;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: #1e232b;
+  box-shadow: inset 0 1px 1px #000, 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.fx-bezel-screw--tl { top: 3px; left: 3px; }
+.fx-bezel-screw--tr { top: 3px; right: 3px; }
+.fx-bezel-screw--bl { bottom: 3px; left: 3px; }
+.fx-bezel-screw--br { bottom: 3px; right: 3px; }
+
+/* Distinct Curved Convex CRT Glass Screen */
+.fx-crt-tv__screen-tube {
   position: relative;
   width: 100%;
   height: 100%;
+  aspect-ratio: 1.34;
   overflow: hidden;
-  border: 1px solid rgb(var(--theme-accent) / 0.28);
-  border-radius: 20px 17px 24px 19px / 17px 17px 22px 20px;
-  background:
-    radial-gradient(ellipse at 48% 42%, rgb(var(--theme-accent) / 0.09), transparent 68%),
-    linear-gradient(150deg, rgb(var(--theme-elevated) / 0.64), rgb(var(--theme-canvas) / 0.88));
+  border-radius: 14% / 10%;
+  border: 2px solid #05070a;
   box-shadow:
-    inset 0 0 24px rgb(0 0 0 / 0.48),
-    inset 0 0 0 1px rgb(var(--theme-text) / 0.025);
-  backdrop-filter: blur(3px);
+    inset 0 0 24px rgba(0, 0, 0, 0.98),
+    inset 0 0 2px rgba(255, 255, 255, 0.15),
+    0 0 12px rgba(0, 220, 238, 0.04);
 }
 
-.fx-crt-screen__glass::before {
+.fx-crt-tv__phosphor-screen {
   position: absolute;
-  z-index: 4;
   inset: 0;
-  background-image: repeating-radial-gradient(
-    circle at 0 0,
-    rgb(var(--theme-text) / 0.12) 0 0.45px,
-    transparent 0.65px 3px
-  );
-  background-size: 4px 4px;
-  content: "";
-  opacity: 0.1;
+  background: #040608;
+  overflow: hidden;
+}
+
+/* Raster shadow mask & scanlines */
+.fx-crt-tv__raster-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px);
+  opacity: 0.45;
   mix-blend-mode: screen;
 }
 
-.fx-crt-screen__content {
+.fx-crt-tv__scanlines {
   position: absolute;
-  z-index: 1;
   inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.45) 3px 4px
+  );
+  opacity: 0.65;
+}
+
+/* Analog Glitch / Distortion Layer */
+.fx-crt-tv__glitch-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Dynamic Screen Content */
+.fx-crt-tv__display {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  padding: 10% 12%;
-  opacity: 0.62;
-  color: rgb(var(--theme-text));
+  justify-content: space-between;
+  padding: 8% 9%;
+  color: #e6ebef;
   font-family: var(--font-mono), monospace;
-  text-shadow: 1px 0 rgb(255 35 65 / 0.12), -1px 0 rgb(var(--theme-accent) / 0.16);
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.35),
+    0 0 14px rgba(0, 220, 238, 0.25);
+  pointer-events: none;
+  user-select: none;
 }
 
-.fx-crt-screen__label,
-.fx-crt-screen__detail,
-.fx-crt-screen__status {
-  color: rgb(var(--theme-accent) / 0.76);
-  font-size: clamp(6px, 0.58vw, 9px);
-  letter-spacing: 0.15em;
-}
-
-.fx-crt-screen__content > strong {
-  max-width: 90%;
-  color: rgb(var(--theme-text) / 0.88);
-  font-family: var(--font-sans), sans-serif;
-  font-size: clamp(13px, 1.75vw, 27px);
-  font-weight: 650;
-  letter-spacing: -0.055em;
-  line-height: 1.04;
-}
-
-.fx-crt-screen__detail {
-  color: rgb(var(--theme-text) / 0.48);
-  font-size: clamp(5px, 0.48vw, 7px);
-  letter-spacing: 0.1em;
-}
-
-.fx-crt-screen__preview {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 2px;
-}
-
-.fx-crt-screen__preview i {
-  padding: 3px 4px;
-  border-top: 1px solid rgb(var(--theme-accent) / 0.28);
-  background: linear-gradient(180deg, rgb(var(--theme-accent) / 0.07), transparent);
-  color: rgb(var(--theme-text) / 0.54);
-  font-size: clamp(4px, 0.38vw, 6px);
-  font-style: normal;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-
-.fx-crt-screen__status {
+.fx-crt-tv__header {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 4px;
-  color: rgb(var(--theme-text) / 0.45);
-  font-size: clamp(5px, 0.43vw, 7px);
+  justify-content: space-between;
+  font-size: clamp(6px, 0.55vw, 8px);
+  letter-spacing: 0.15em;
+  color: rgba(0, 220, 238, 0.85);
 }
 
-.fx-crt-screen[data-mode="buffer"] .fx-crt-screen__status::after {
-  width: 28px;
-  height: 2px;
-  margin-left: auto;
-  background: linear-gradient(
-    90deg,
-    rgb(var(--theme-accent) / 0.75) 0 35%,
-    rgb(var(--theme-text) / 0.12) 35% 100%
-  );
-  background-size: 200% 100%;
-  content: "";
-  animation: fx-crt-buffer 3.6s ease-in-out infinite;
+.fx-crt-tv__badge {
+  font-weight: 600;
 }
 
-.fx-crt-screen__status i,
-.fx-crt-screen__nodes i {
+.fx-crt-tv__freq {
+  color: rgba(220, 230, 238, 0.65);
+}
+
+.fx-crt-tv__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: auto 0;
+}
+
+.fx-crt-tv__title {
+  margin: 0;
+  color: #f2f7fa;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(12px, 1.3vw, 21px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.fx-crt-tv__tagline {
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(7px, 0.72vw, 10px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(0, 220, 238, 0.9);
+  line-height: 1.25;
+}
+
+.fx-crt-tv__detail {
+  margin: 2px 0 0;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(6px, 0.58vw, 8px);
+  letter-spacing: 0.08em;
+  color: rgba(215, 225, 232, 0.6);
+  line-height: 1.3;
+}
+
+.fx-crt-tv__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(6px, 0.52vw, 8px);
+  letter-spacing: 0.12em;
+}
+
+.fx-crt-tv__status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(230, 240, 245, 0.75);
+}
+
+.fx-status-beacon {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: rgb(var(--theme-accent) / 0.8);
-  box-shadow: 0 0 8px rgb(var(--theme-accent) / 0.42);
+  background: #00dcfa;
+  box-shadow: 0 0 6px #00dcfa;
 }
 
-.fx-crt-screen__nodes {
-  display: flex;
-  width: 66%;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 6px;
+.fx-crt-tv__channel {
+  color: rgba(0, 220, 238, 0.75);
+  font-weight: 600;
 }
 
-.fx-crt-screen__nodes i {
-  position: relative;
-  width: 5px;
-  height: 5px;
-}
-
-.fx-crt-screen__nodes i + i::before {
-  position: absolute;
-  top: 2px;
-  right: 5px;
-  width: clamp(20px, 3vw, 42px);
-  border-top: 1px dashed rgb(var(--theme-accent) / 0.32);
-  content: "";
-}
-
-.fx-crt-screen__reflection,
-.fx-crt-screen__scanlines,
-.fx-crt-screen__interference {
+/* Realistic Curved Glass Reflections & Sheens */
+.fx-crt-tv__glass-curvature {
   position: absolute;
   inset: 0;
+  z-index: 5;
   pointer-events: none;
-}
-
-.fx-crt-screen__reflection {
-  z-index: 2;
-  background:
-    linear-gradient(125deg, rgb(var(--theme-text) / 0.075), transparent 23% 68%, rgb(var(--theme-accent) / 0.025)),
-    radial-gradient(ellipse at 86% 4%, rgb(var(--theme-text) / 0.1), transparent 42%);
+  background: radial-gradient(ellipse at 42% 35%, rgba(255, 255, 255, 0.09) 0%, transparent 62%);
   mix-blend-mode: screen;
 }
 
-.fx-crt-screen__scanlines {
-  z-index: 3;
-  opacity: 0.2;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 3px,
-    rgb(0 0 0 / 0.34) 4px
-  );
-}
-
-.fx-crt-screen__interference {
-  z-index: 5;
-  opacity: 0;
-  background: linear-gradient(
-    to bottom,
-    transparent 0 45%,
-    rgb(var(--theme-text) / 0.12) 47%,
-    rgb(var(--theme-accent) / 0.1) 49%,
-    transparent 53%
-  );
-}
-
-.fx-crt-screen[data-mode="static"] .fx-crt-screen__interference {
-  opacity: 0.16;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 6px, rgb(var(--theme-text) / 0.1) 7px, transparent 8px 13px),
-    linear-gradient(180deg, transparent 20%, rgb(var(--theme-accent) / 0.13) 50%, transparent 58%);
-  animation: fx-crt-static 8s steps(1, end) infinite;
-}
-
-.fx-crt-screen[data-mode="static"] .fx-crt-screen__glass {
-  animation: fx-crt-flicker 13s steps(1, end) infinite;
-}
-
-.fx-crt-screen[data-mode="buffer"] .fx-crt-screen__status i {
-  animation: fx-crt-pulse 2.8s ease-in-out infinite;
-}
-
-.fx-crt-screen--home {
-  top: 7%;
-  left: 62%;
-  width: clamp(290px, 34vw, 560px);
-  --screen-rotate-y: -13deg;
-  --screen-rotate-z: -5deg;
-  --screen-float-time: 30s;
-}
-
-.fx-crt-screen--money {
-  top: 55%;
-  left: 67%;
-  width: clamp(225px, 27vw, 440px);
-  --screen-rotate-y: -10deg;
-  --screen-rotate-z: 4deg;
-  --screen-float-time: 25s;
-  --screen-delay: -9s;
-}
-
-.fx-crt-screen--goods {
-  top: 67%;
-  left: 4%;
-  width: clamp(185px, 20vw, 325px);
-  --screen-rotate-y: 11deg;
-  --screen-rotate-z: -8deg;
-  --screen-float-time: 28s;
-  --screen-delay: -13s;
-}
-
-.fx-crt-screen--credits {
-  top: -11%;
-  left: 82%;
-  width: clamp(205px, 23vw, 370px);
-  --screen-rotate-y: -15deg;
-  --screen-rotate-z: 8deg;
-  --screen-float-time: 32s;
-  --screen-delay: -4s;
-}
-
-.fx-crt-screen--communities {
-  top: -12%;
-  left: 26%;
-  width: clamp(250px, 29vw, 470px);
-  --screen-rotate-y: 12deg;
-  --screen-rotate-z: -7deg;
-  --screen-float-time: 35s;
-  --screen-delay: -17s;
-}
-
-.fx-crt-screen--about {
-  top: 73%;
-  left: 35%;
-  width: clamp(180px, 21vw, 340px);
-  --screen-rotate-y: -10deg;
-  --screen-rotate-z: 6deg;
-  --screen-float-time: 27s;
-  --screen-delay: -11s;
-}
-
-.fx-crt-screen--team {
-  top: 32%;
-  left: 85%;
-  width: clamp(205px, 24vw, 390px);
-  --screen-rotate-y: -14deg;
-  --screen-rotate-z: 7deg;
-  --screen-float-time: 31s;
-  --screen-delay: -20s;
-}
-
-.fx-crt-field__shade {
+.fx-crt-tv__glass-sheen {
   position: absolute;
-  z-index: 4;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgb(var(--theme-canvas) / 0.42), transparent 45%, rgb(var(--theme-canvas) / 0.08)),
-    linear-gradient(180deg, rgb(var(--theme-canvas) / 0.16), transparent 22% 78%, rgb(var(--theme-canvas) / 0.36)),
-    radial-gradient(ellipse at 48% 48%, transparent 20%, rgb(var(--theme-canvas) / 0.26) 100%);
-}
-
-.fx-experience[data-active-panel="home"] .fx-crt-screen[data-panels~="home"],
-.fx-experience[data-active-panel="partner"] .fx-crt-screen[data-panels~="partner"],
-.fx-experience[data-active-panel="communities"] .fx-crt-screen[data-panels~="communities"],
-.fx-experience[data-active-panel="about"] .fx-crt-screen[data-panels~="about"],
-.fx-experience[data-active-panel="team"] .fx-crt-screen[data-panels~="team"] {
-  opacity: 0.22;
-}
-
-.fx-experience[data-active-panel="home"] .fx-crt-screen--home[data-panels~="home"],
-.fx-experience[data-active-panel="communities"] .fx-crt-screen--communities[data-panels~="communities"] {
-  opacity: 0.25;
-}
-
-.fx-experience[data-active-panel="partner"] .fx-crt-screen--money[data-panels~="partner"],
-.fx-experience[data-active-panel="partner"] .fx-crt-screen--goods[data-panels~="partner"],
-.fx-experience[data-active-panel="partner"] .fx-crt-screen--credits[data-panels~="partner"] {
-  opacity: 0.24;
-}
-
-.fx-crt-field[data-paused="true"] *,
-.fx-crt-field[data-paused="true"] *::before,
-.fx-crt-field[data-paused="true"] *::after {
-  animation-play-state: paused !important;
-}
-
-[data-theme="light"] .fx-crt-screen {
-  opacity: 0.035;
-  border-color: rgb(var(--theme-accent) / 0.22);
-  background: rgb(var(--theme-surface) / 0.32);
-  box-shadow: 0 18px 45px rgb(64 99 125 / 0.09);
-  filter: saturate(0.55);
-}
-
-[data-theme="light"] .fx-crt-screen__glass {
-  background: rgb(var(--theme-surface) / 0.36);
-}
-
-[data-theme="light"] .fx-crt-screen__content,
-[data-theme="light"] .fx-crt-screen__scanlines,
-[data-theme="light"] .fx-crt-screen__interference,
-[data-theme="light"] .fx-crt-screen__reflection {
-  opacity: 0.18;
-}
-
-[data-theme="light"] .fx-crt-field__shade {
-  background:
-    linear-gradient(90deg, rgb(var(--theme-canvas) / 0.22), transparent 50%),
-    linear-gradient(180deg, rgb(var(--theme-canvas) / 0.15), transparent 30% 70%, rgb(var(--theme-canvas) / 0.2));
-}
-
-@keyframes fx-crt-float {
-  0% {
-    translate: 0 -4px;
-  }
-  100% {
-    translate: 0 6px;
-  }
-}
-
-@keyframes fx-crt-static {
-  0%, 92%, 100% {
-    opacity: 0.08;
-    transform: translateY(0);
-  }
-  93% {
-    opacity: 0.42;
-    transform: translateY(-3%);
-  }
-  95% {
-    opacity: 0.12;
-    transform: translateY(2%);
-  }
-  97% {
-    opacity: 0.3;
-    transform: translateY(-1%);
-  }
-}
-
-@keyframes fx-crt-pulse {
-  0%, 100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 1;
-    box-shadow: 0 0 10px rgb(var(--theme-accent) / 0.55);
-  }
-}
-
-@keyframes fx-crt-buffer {
-  0%, 100% {
-    background-position: 0 0;
-  }
-  50% {
-    background-position: 100% 0;
-  }
-}
-
-@keyframes fx-crt-flicker {
-  0%, 91%, 100% {
-    filter: brightness(1);
-  }
-  92% {
-    filter: brightness(1.16);
-  }
-  93% {
-    filter: brightness(0.9);
-  }
-}
-
-@media (max-width: 1023px) {
-  .fx-crt-field {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    margin-bottom: -100svh;
-  }
-
-  .fx-crt-screen--home {
-    top: 15%;
-    left: 48%;
-    width: 55vw;
-  }
-
-  .fx-crt-screen--money {
-    top: 54%;
-    left: 53%;
-    width: 43vw;
-  }
-
-  .fx-crt-screen--goods {
-    top: 76%;
-    left: 4%;
-    width: 38vw;
-  }
-
-  .fx-crt-screen--credits {
-    left: 78%;
-    width: 39vw;
-  }
-
-  .fx-crt-screen--communities {
-    left: 24%;
-    width: 47vw;
-  }
-
-  .fx-crt-screen--about {
-    left: 36%;
-    width: 35vw;
-  }
-
-  .fx-crt-screen--team {
-    left: 83%;
-    width: 39vw;
-  }
-}
-
-@media (max-width: 700px) {
-  .fx-crt-screen {
-    opacity: 0.12;
-    padding: 5px;
-  }
-
-  .fx-crt-screen--home {
-    top: 22%;
-    left: 43%;
-    width: 70vw;
-  }
-
-  .fx-crt-screen--money {
-    top: 58%;
-    left: 50%;
-    width: 56vw;
-  }
-
-  .fx-crt-screen--goods {
-    top: 77%;
-    left: -9%;
-    width: 48vw;
-  }
-
-  .fx-crt-screen--credits {
-    left: 82%;
-    width: 49vw;
-  }
-
-  .fx-crt-screen--communities {
-    top: -5%;
-    left: 19%;
-    width: 62vw;
-  }
-
-  .fx-crt-screen--about {
-    left: 35%;
-    width: 47vw;
-  }
-
-  .fx-crt-screen--team {
-    left: 84%;
-    width: 51vw;
-  }
-
-  .fx-crt-screen__content {
-    gap: 5px;
-  }
-
-  .fx-crt-screen__content > strong {
-    font-size: 15px;
-  }
-
-  .fx-crt-screen__label,
-  .fx-crt-screen__detail,
-  .fx-crt-screen__status {
-    font-size: 6px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fx-crt-screen,
-  .fx-crt-screen[data-mode="static"] .fx-crt-screen__interference,
-  .fx-crt-screen[data-mode="static"] .fx-crt-screen__glass,
-  .fx-crt-screen[data-mode="buffer"] .fx-crt-screen__status i,
-  .fx-crt-screen[data-mode="buffer"] .fx-crt-screen__status::after {
-    animation: none !important;
-    transform: none;
-  }
-
-  .fx-crt-screen {
-    transition: none;
-  }
-
-  .fx-navigation-rail {
-    transition: none;
-  }
-}
-
-
-/* FLUXON CRT environment — foreground-safe composition */
-.fx-experience__ambient { opacity: 0.12; }
-.fx-experience__track { z-index: 1; }
-.fx-crt-field {
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
-}
-.fx-crt-screen {
-  display: block;
-  z-index: 1;
-  padding: 10px;
-  border: 1px solid rgb(var(--theme-text) / 0.2);
-  border-radius: 22px 24px 20px 18px;
-  background:
-    linear-gradient(145deg, rgb(var(--theme-text) / 0.18), transparent 22%),
-    linear-gradient(135deg, rgb(var(--theme-elevated) / 0.88), rgb(var(--theme-canvas) / 0.96));
-  opacity: 0.32;
-  pointer-events: auto;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: opacity 500ms ease, filter 500ms ease, border-color 300ms ease;
-}
-.fx-crt-screen:hover,
-.fx-crt-screen:focus-visible {
-  opacity: 0.58;
-  border-color: rgb(var(--theme-accent) / 0.78);
-  filter: brightness(1.16);
-  outline: 1px solid rgb(var(--theme-accent) / 0.35);
-  outline-offset: 3px;
-}
-.fx-crt-screen__glass {
-  border-radius: 15px 14px 18px 16px;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgb(var(--theme-accent) / 0.14), transparent 72%),
-    linear-gradient(150deg, rgb(var(--theme-elevated) / 0.72), rgb(var(--theme-canvas) / 0.95));
-  backdrop-filter: blur(2px);
-}
-.fx-crt-screen__content { opacity: 0.88; gap: 7px; }
-.fx-crt-screen__content > strong {
-  max-width: 94%;
-  font-size: clamp(15px, 1.35vw, 23px);
-}
-.fx-crt-screen__label { font-size: clamp(8px, 0.62vw, 10px); }
-.fx-crt-screen__detail,
-.fx-crt-screen__status { font-size: clamp(7px, 0.52vw, 9px); }
-.fx-crt-screen__progress {
-  display: block;
-  width: 48%;
-  height: 2px;
-  margin-top: 2px;
-  overflow: hidden;
-  background: rgb(var(--theme-text) / 0.16);
-}
-.fx-crt-screen__progress i {
-  display: block;
-  width: 42%;
-  height: 100%;
-  background: rgb(var(--theme-accent) / 0.9);
-  box-shadow: 0 0 8px rgb(var(--theme-accent) / 0.65);
-  animation: fx-crt-progress 3.8s ease-in-out infinite alternate;
-}
-.fx-crt-screen__casing {
-  position: absolute;
-  right: 9px;
-  bottom: 9px;
-  width: 8px;
-  height: 8px;
-  border: 1px solid rgb(var(--theme-text) / 0.35);
-  border-radius: 50%;
-  box-shadow: 0 0 8px rgb(var(--theme-accent) / 0.25);
-}
-.fx-crt-screen__controls {
-  position: absolute;
-  top: 50%;
-  right: 2px;
-  display: grid;
-  gap: 6px;
-  transform: translate(100%, -50%);
-}
-.fx-crt-screen__controls i {
-  width: 7px;
-  height: 7px;
-  border: 1px solid rgb(var(--theme-text) / 0.28);
-  border-radius: 50%;
-}
-.fx-crt-screen__controls b {
-  width: 7px;
-  height: 22px;
-  border: 1px solid rgb(var(--theme-text) / 0.18);
-  border-radius: 4px;
-}
-.fx-crt-screen--home { top: 5%; left: 67%; width: clamp(260px, 29vw, 450px); --screen-rotate-y: -12deg; --screen-rotate-z: -4deg; }
-.fx-crt-screen--partner { top: 61%; left: 4%; width: clamp(220px, 23vw, 350px); --screen-rotate-y: 10deg; --screen-rotate-z: 5deg; }
-.fx-crt-screen--communities { top: 66%; left: 70%; width: clamp(220px, 24vw, 370px); --screen-rotate-y: -10deg; --screen-rotate-z: 3deg; }
-.fx-crt-screen--about { top: -9%; left: 20%; width: clamp(190px, 21vw, 320px); --screen-rotate-y: 12deg; --screen-rotate-z: -6deg; }
-.fx-crt-screen--team { top: 31%; left: -8%; width: clamp(200px, 22vw, 340px); --screen-rotate-y: 12deg; --screen-rotate-z: -5deg; }
-.fx-experience__track { position: relative; }
-.fx-panel { background: transparent; }
-.fx-panel__inner { position: relative; z-index: 3; }
-.fx-panel__next { z-index: 4; }
-.fx-experience__progress { z-index: 5; }
-.fx-top-actions { z-index: 70; }
-.fx-home__supporting { max-width: 510px; font-size: clamp(14px, 1.25vw, 17px); line-height: 1.65; }
-.fx-home__description { font-size: clamp(21px, 2.2vw, 31px); line-height: 1.24; }
-.fx-section-heading h2 { font-size: clamp(38px, 4.6vw, 68px); }
-.fx-section-heading > p { font-size: clamp(14px, 1.1vw, 16px); line-height: 1.6; }
-.fx-community-type h3 { font-size: clamp(16px, 1.15vw, 19px); }
-.fx-community-type p { font-size: 13px; }
-.fx-support-card h3 { font-size: clamp(14px, 1vw, 17px); }
-.fx-support-card p { font-size: 12px; line-height: 1.55; }
-.fx-form__field { font-size: 13px; }
-.fx-form__control { min-height: 46px; font-size: 15px; }
-.fx-form textarea.fx-form__control { min-height: 82px; }
-.fx-community-actions { display: none; }
-[data-theme="light"] .fx-crt-screen {
-  opacity: 0.07;
-  filter: saturate(0.5);
-  backdrop-filter: blur(10px);
-}
-[data-theme="light"] .fx-crt-screen:hover,
-[data-theme="light"] .fx-crt-screen:focus-visible { opacity: 0.16; }
-@keyframes fx-crt-progress {
-  from { width: 18%; }
-  to { width: 88%; }
-}
-@media (max-width: 1023px) {
-  .fx-crt-field { position: sticky; z-index: 0; }
-  .fx-crt-screen { pointer-events: none; }
-  .fx-crt-screen--home { top: 15%; left: 52%; width: 52vw; }
-  .fx-crt-screen--partner { top: 59%; left: 1%; width: 42vw; }
-  .fx-crt-screen--communities { top: 70%; left: 66%; width: 42vw; }
-  .fx-crt-screen--about { top: -5%; left: 15%; width: 38vw; }
-  .fx-crt-screen--team { top: 33%; left: -12%; width: 38vw; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fx-crt-screen__progress i { animation: none; width: 65%; }
-}
-
-
-/* Final layering: CRTs remain visible behind content, never above it. */
-.fx-crt-field { z-index: 0; pointer-events: none; }
-.fx-experience__track { z-index: 1; }
-.fx-panel__inner { position: relative; z-index: 2; }
-.fx-crt-screen { pointer-events: none; cursor: default; opacity: 0.34; }
-.fx-crt-screen--home { top: 5%; left: 67%; width: clamp(260px, 29vw, 450px); }
-.fx-crt-screen--partner { top: 61%; left: 4%; width: clamp(220px, 23vw, 350px); }
-.fx-crt-screen--communities { top: 66%; left: 70%; width: clamp(220px, 24vw, 370px); }
-.fx-crt-screen--about { top: -9%; left: 20%; width: clamp(190px, 21vw, 320px); }
-.fx-crt-screen--team { top: 31%; left: -8%; width: clamp(200px, 22vw, 340px); }
-.fx-experience[data-active-panel="home"] .fx-crt-screen--home,
-.fx-experience[data-active-panel="partner"] .fx-crt-screen--partner,
-.fx-experience[data-active-panel="communities"] .fx-crt-screen--communities,
-.fx-experience[data-active-panel="about"] .fx-crt-screen--about,
-.fx-experience[data-active-panel="team"] .fx-crt-screen--team {
-  opacity: 0.52;
-  filter: brightness(1.12);
-}
-.fx-crt-field__shade {
-  background:
-    linear-gradient(90deg, rgb(var(--theme-canvas) / 0.08), transparent 30% 70%, rgb(var(--theme-canvas) / 0.08)),
-    linear-gradient(180deg, rgb(var(--theme-canvas) / 0.08), transparent 24% 76%, rgb(var(--theme-canvas) / 0.18)),
-    radial-gradient(ellipse at center, transparent 25%, rgb(var(--theme-canvas) / 0.25) 100%);
-}
-.fx-crt-screen__content { opacity: 0.9; }
-.fx-crt-screen__casing { pointer-events: none; }
-.fx-home__copy,
-.fx-section-heading,
-.fx-partner__layout,
-.fx-communities__layout,
-.fx-about,
-.fx-team { position: relative; z-index: 2; }
-.fx-community-actions { display: none !important; }
-@media (max-width: 1023px) {
-  .fx-crt-field { z-index: 0; }
-  .fx-crt-screen { opacity: 0.2; }
-}
-
-@media (max-width: 1023px) {
-  .fx-crt-screen--home { top: 15%; left: 52%; width: 52vw; }
-  .fx-crt-screen--partner { top: 59%; left: 1%; width: 42vw; }
-  .fx-crt-screen--communities { top: 70%; left: 66%; width: 42vw; }
-  .fx-crt-screen--about { top: -5%; left: 15%; width: 38vw; }
-  .fx-crt-screen--team { top: 33%; left: -12%; width: 38vw; }
-}
-
-
-/* FLUXON visual finish: make the CRT field read as real hardware, not faint wireframes. */
-.fx-crt-field {
-  opacity: 1;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 51% 46%, rgb(var(--theme-accent) / 0.075), transparent 54%),
-    radial-gradient(ellipse at 10% 90%, rgb(var(--theme-accent) / 0.035), transparent 35%);
-}
-.fx-crt-screen {
-  opacity: 0.46;
-  padding: clamp(10px, 0.85vw, 15px);
-  border: 1px solid rgb(var(--theme-text) / 0.2);
-  border-radius: 22px 24px 28px 25px;
-  background:
-    linear-gradient(145deg, rgb(var(--theme-text) / 0.17), transparent 18%),
-    linear-gradient(135deg, rgb(var(--theme-elevated) / 0.95), rgb(var(--theme-canvas) / 0.96) 58%, rgb(var(--theme-subtle) / 0.92));
-  box-shadow:
-    inset 0 2px 2px rgb(var(--theme-text) / 0.2),
-    inset 0 -15px 25px rgb(0 0 0 / 0.56),
-    0 22px 60px rgb(0 0 0 / 0.5),
-    0 0 30px rgb(var(--theme-accent) / 0.12);
-  filter: saturate(1.12);
-}
-.fx-crt-screen__casing {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background:
-    linear-gradient(115deg, rgb(var(--theme-text) / 0.12), transparent 20% 72%, rgb(var(--theme-accent) / 0.06)),
-    linear-gradient(160deg, rgb(var(--theme-elevated) / 0.98), rgb(var(--theme-canvas) / 0.98));
-  box-shadow:
-    inset 0 1px 0 rgb(var(--theme-text) / 0.18),
-    inset 0 -8px 18px rgb(0 0 0 / 0.4);
-}
-.fx-crt-screen__glass {
-  border: 2px solid rgb(var(--theme-text) / 0.13);
-  border-radius: 16px 14px 20px 18px / 14px 14px 19px 18px;
-  background:
-    radial-gradient(ellipse at 50% 42%, rgb(var(--theme-accent) / 0.17), transparent 72%),
-    linear-gradient(155deg, rgb(var(--theme-canvas) / 0.88), rgb(var(--theme-surface) / 0.94));
-  box-shadow:
-    inset 0 0 34px rgb(0 0 0 / 0.68),
-    inset 0 0 0 1px rgb(var(--theme-accent) / 0.12),
-    0 0 20px rgb(var(--theme-accent) / 0.1);
-}
-.fx-crt-screen__content {
-  opacity: 0.72;
-  gap: 9px;
-  padding: 11% 13%;
-  text-shadow: 0 0 10px rgb(var(--theme-accent) / 0.2), 1px 0 rgb(255 30 70 / 0.16), -1px 0 rgb(var(--theme-accent) / 0.2);
-}
-.fx-crt-screen__content > strong {
-  font-size: clamp(17px, 1.9vw, 31px);
-  letter-spacing: -0.045em;
-  text-shadow: 0 0 12px rgb(var(--theme-accent) / 0.28);
-}
-.fx-crt-screen__label { font-size: clamp(8px, 0.66vw, 11px); }
-.fx-crt-screen__detail,
-.fx-crt-screen__status { font-size: clamp(7px, 0.56vw, 10px); }
-.fx-crt-screen__preview i { font-size: clamp(6px, 0.46vw, 8px); }
-.fx-crt-screen__scanlines { opacity: 0.34; }
-.fx-crt-screen__reflection {
-  background:
-    linear-gradient(128deg, rgb(var(--theme-text) / 0.14), transparent 22% 65%, rgb(var(--theme-accent) / 0.08)),
-    radial-gradient(ellipse at 86% 4%, rgb(var(--theme-text) / 0.15), transparent 44%);
-}
-.fx-crt-screen__interference {
-  opacity: 0.12;
-  animation: fx-crt-glitch-sweep 7.5s steps(1, end) infinite;
-}
-.fx-crt-screen[data-mode="static"] .fx-crt-screen__interference {
-  opacity: 0.28;
-  animation: fx-crt-static 4.8s steps(1, end) infinite, fx-crt-glitch-sweep 6s steps(1, end) infinite;
-}
-.fx-crt-screen[data-mode="buffer"] .fx-crt-screen__glass {
-  animation: fx-crt-buffer-flicker 5.4s steps(1, end) infinite;
-}
-.fx-crt-screen__controls {
-  position: absolute;
-  right: 2.4%;
-  bottom: 10%;
   z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.14) 0%, transparent 28% 74%, rgba(255, 255, 255, 0.02) 100%);
+  mix-blend-mode: screen;
+}
+
+.fx-crt-tv__glass-glare {
+  position: absolute;
+  top: 4%;
+  left: 6%;
+  width: 40%;
+  height: 25%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  transform: rotate(-15deg);
+}
+
+/* ==========================================================================
+   Hardware Controls Panel (Knobs, Buttons, Speaker Louvers, Pilot LEDs)
+   ========================================================================== */
+
+.fx-crt-tv__controls {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(5px, 0.55vw, 9px);
-  width: 7%;
-  min-width: 16px;
-  opacity: 0.85;
-}
-.fx-crt-screen__controls i {
-  display: block;
-  width: clamp(9px, 1.05vw, 16px);
-  aspect-ratio: 1;
-  border: 1px solid rgb(var(--theme-text) / 0.32);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, rgb(var(--theme-text) / 0.28), rgb(var(--theme-canvas) / 0.95) 68%);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.6), inset 0 1px 1px rgb(var(--theme-text) / 0.16);
-}
-.fx-crt-screen__controls b {
-  display: block;
-  width: 72%;
-  height: clamp(16px, 2.2vw, 32px);
-  border: 1px solid rgb(var(--theme-text) / 0.13);
-  background: repeating-linear-gradient(to bottom, rgb(var(--theme-text) / 0.2) 0 1px, transparent 1px 3px);
-  opacity: 0.6;
-}
-.fx-crt-screen--home { top: 3%; left: 65%; width: clamp(330px, 36vw, 600px); }
-.fx-crt-screen--money { top: 56%; left: 66%; width: clamp(280px, 29vw, 470px); }
-.fx-crt-screen--goods { top: 68%; left: 2%; width: clamp(250px, 23vw, 370px); }
-.fx-crt-screen--credits { top: -12%; left: 82%; width: clamp(240px, 24vw, 390px); }
-.fx-crt-screen--communities { top: -13%; left: 23%; width: clamp(300px, 31vw, 500px); }
-.fx-crt-screen--about { top: 72%; left: 35%; width: clamp(240px, 23vw, 370px); }
-.fx-crt-screen--team { top: 31%; left: 84%; width: clamp(270px, 26vw, 420px); }
-
-/* Make the background screens readable as televisions while keeping foreground copy dominant. */
-.fx-crt-screen { opacity: 0.42; }
-.fx-experience[data-active-panel="home"] .fx-crt-screen--home,
-.fx-experience[data-active-panel="partner"] .fx-crt-screen--money,
-.fx-experience[data-active-panel="partner"] .fx-crt-screen--goods,
-.fx-experience[data-active-panel="partner"] .fx-crt-screen--credits,
-.fx-experience[data-active-panel="communities"] .fx-crt-screen--communities,
-.fx-experience[data-active-panel="about"] .fx-crt-screen--about,
-.fx-experience[data-active-panel="team"] .fx-crt-screen--team {
-  opacity: 0.58;
-  filter: brightness(1.2) saturate(1.18);
-}
-.fx-crt-field__shade {
-  background:
-    linear-gradient(90deg, rgb(var(--theme-canvas) / 0.12), transparent 26% 74%, rgb(var(--theme-canvas) / 0.12)),
-    linear-gradient(180deg, rgb(var(--theme-canvas) / 0.06), transparent 18% 82%, rgb(var(--theme-canvas) / 0.12)),
-    radial-gradient(ellipse at center, transparent 38%, rgb(var(--theme-canvas) / 0.2) 100%);
-}
-@keyframes fx-crt-glitch-sweep {
-  0%, 77%, 80%, 100% { opacity: 0.08; transform: translateY(0); }
-  78% { opacity: 0.5; transform: translateY(-12%); }
-  79% { opacity: 0.22; transform: translateY(8%); }
-}
-@keyframes fx-crt-buffer-flicker {
-  0%, 31%, 33%, 68%, 70%, 100% { filter: brightness(1); }
-  32%, 69% { filter: brightness(1.32) contrast(1.12); }
-}
-.fx-home__description { font-size: clamp(24px, 2.45vw, 35px); line-height: 1.2; max-width: 720px; }
-.fx-home__supporting { max-width: 570px; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; }
-.fx-section-heading h2 { font-size: clamp(44px, 5vw, 74px); line-height: 0.98; }
-.fx-section-heading > p { font-size: clamp(16px, 1.22vw, 18px); line-height: 1.65; }
-.fx-community-type h3 { font-size: clamp(18px, 1.35vw, 21px); }
-.fx-community-type p { font-size: 15px; line-height: 1.5; }
-.fx-support-card h3 { font-size: clamp(16px, 1.2vw, 19px); }
-.fx-support-card p { font-size: 14px; line-height: 1.55; }
-
-[data-theme="light"] .fx-crt-screen {
-  opacity: 0.11;
-  filter: saturate(0.55);
-}
-[data-theme="light"] .fx-crt-screen:hover,
-[data-theme="light"] .fx-crt-screen:focus-visible { opacity: 0.17; }
-
-@media (max-width: 1023px) {
-  .fx-crt-screen { opacity: 0.24; }
-  .fx-crt-screen__controls { display: none; }
-  .fx-home__description { font-size: clamp(22px, 4vw, 30px); }
-  .fx-section-heading h2 { font-size: clamp(36px, 6vw, 54px); }
-  .fx-community-type h3 { font-size: 17px; }
-  .fx-community-type p,
-  .fx-support-card p { font-size: 13px; }
+  justify-content: space-around;
+  flex: 0 0 auto;
 }
 
+.fx-crt-tv__controls--vertical-right {
+  width: clamp(28px, 2.8vw, 42px);
+  padding: 4px 0 4px 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
 
-/* FLUXON CRT hardware refinement — vintage television proportions, not floating cards. */
-.fx-crt-screen {
-  width: clamp(230px, 24vw, 390px);
-  aspect-ratio: 1.34;
-  padding: 0;
-  overflow: visible;
-  opacity: 0.2;
-  border: 1px solid rgb(var(--theme-text) / 0.3);
-  border-radius: 24px 25px 22px 22px / 20px 20px 24px 24px;
-  background:
-    linear-gradient(145deg, rgb(var(--theme-text) / 0.16), transparent 13% 74%, rgb(var(--theme-text) / 0.06)),
-    linear-gradient(155deg, #30343a 0%, #171b20 24%, #080b10 68%, #252a31 100%);
-  box-shadow:
-    inset 0 2px 2px rgb(255 255 255 / 0.28),
-    inset 0 -7px 12px rgb(0 0 0 / 0.8),
-    0 18px 40px rgb(0 0 0 / 0.42),
-    0 0 22px rgb(var(--theme-accent) / 0.07);
-  transform: translate3d(var(--screen-pointer-x, 0), var(--screen-pointer-y, 0), 0) rotate(var(--crt-tilt, -1deg));
-  transition: opacity 500ms ease, filter 500ms ease;
-}
-.fx-crt-screen::before {
-  right: 12%;
-  bottom: -5px;
-  left: 12%;
-  height: 5px;
-  border-radius: 0 0 5px 5px;
-  background: linear-gradient(90deg, #080a0d, #3b4048 50%, #080a0d);
-  box-shadow: 0 5px 8px rgb(0 0 0 / 0.65);
-}
-.fx-crt-screen__casing {
-  inset: 0;
-  border-radius: inherit;
-  background:
-    linear-gradient(120deg, rgb(255 255 255 / 0.13), transparent 18% 75%, rgb(255 255 255 / 0.035)),
-    linear-gradient(155deg, #30343a 0%, #171b20 25%, #0d1117 72%, #252a30 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.24),
-    inset 0 -5px 10px rgb(0 0 0 / 0.72);
-}
-.fx-crt-screen__glass {
-  position: absolute;
-  inset: 5.5% 5.5% 22% 5.5%;
-  width: auto;
-  height: auto;
-  border: 4px solid #10141b;
-  border-radius: 16% / 10%;
-  background:
-    radial-gradient(ellipse at 48% 42%, rgb(var(--theme-accent) / 0.15), transparent 62%),
-    linear-gradient(145deg, #080c13, #030508 75%);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.13),
-    inset 0 0 26px rgb(0 0 0 / 0.96),
-    0 0 0 2px rgb(105 117 135 / 0.32),
-    0 0 14px rgb(var(--theme-accent) / 0.16);
-}
-.fx-crt-screen__content {
-  inset: 0;
-  gap: 5px;
-  padding: 9% 11%;
-  opacity: 0.78;
-  overflow: hidden;
-}
-.fx-crt-screen__content > strong {
-  max-width: 88%;
-  font-size: clamp(11px, 1.1vw, 18px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  overflow-wrap: anywhere;
-}
-.fx-crt-screen__label,
-.fx-crt-screen__detail,
-.fx-crt-screen__status {
-  font-size: clamp(5px, 0.43vw, 7px);
-  letter-spacing: 0.11em;
-}
-.fx-crt-screen__reflection {
-  border-radius: inherit;
-  background:
-    linear-gradient(128deg, rgb(255 255 255 / 0.18), transparent 22% 68%, rgb(var(--theme-accent) / 0.06)),
-    radial-gradient(ellipse at 82% 3%, rgb(255 255 255 / 0.15), transparent 42%);
-}
-.fx-crt-screen__scanlines { opacity: 0.32; }
-.fx-crt-screen__interference { opacity: 0.18; }
-.fx-crt-screen__controls {
-  right: 5%;
-  bottom: 6%;
-  left: 7%;
-  width: auto;
-  height: 11%;
+.fx-crt-tv__controls--horizontal-bottom {
   flex-direction: row;
-  justify-content: flex-start;
-  gap: clamp(4px, 0.6vw, 9px);
-}
-.fx-crt-screen__controls i {
-  width: clamp(8px, 0.85vw, 13px);
-  border-color: rgb(190 198 208 / 0.42);
-  background: radial-gradient(circle at 34% 28%, #a9afb8, #30343b 45%, #090c11 76%);
-  box-shadow: 0 2px 3px #000, inset 0 1px 1px rgb(255 255 255 / 0.28);
-}
-.fx-crt-screen__controls b {
-  width: 24%;
-  height: 75%;
-  margin-left: auto;
-  border: 0;
-  background: repeating-linear-gradient(90deg, rgb(160 170 180 / 0.32) 0 1px, transparent 1px 3px);
-  opacity: 0.75;
-}
-.fx-crt-screen--home { --crt-tilt: -1.8deg; top: 3%; left: 65%; width: clamp(270px, 29vw, 470px); }
-.fx-crt-screen--partner { --crt-tilt: 1.2deg; top: 55%; left: 65%; width: clamp(250px, 25vw, 410px); }
-.fx-crt-screen--money { --crt-tilt: 1.2deg; top: 55%; left: 65%; width: clamp(250px, 25vw, 410px); }
-.fx-crt-screen--goods { --crt-tilt: -2deg; top: 68%; left: 2%; width: clamp(230px, 22vw, 360px); }
-.fx-crt-screen--credits { --crt-tilt: 2deg; top: -12%; left: 82%; width: clamp(220px, 22vw, 360px); }
-.fx-crt-screen--communities { --crt-tilt: 1.5deg; top: -13%; left: 23%; width: clamp(260px, 27vw, 440px); }
-.fx-crt-screen--about { --crt-tilt: -1deg; top: 72%; left: 35%; width: clamp(230px, 22vw, 360px); }
-.fx-crt-screen--team { --crt-tilt: 2deg; top: 31%; left: 84%; width: clamp(240px, 24vw, 390px); }
-.fx-experience[data-active-panel] .fx-crt-screen { opacity: 0.24; }
-.fx-experience[data-active-panel] .fx-crt-screen__content { opacity: 0.82; }
-.fx-experience[data-active-panel="home"] .fx-crt-screen--home[data-panels~="home"],
-.fx-experience[data-active-panel="partner"] .fx-crt-screen--partner[data-panels~="partner"],
-.fx-experience[data-active-panel="communities"] .fx-crt-screen--communities[data-panels~="communities"],
-.fx-experience[data-active-panel="about"] .fx-crt-screen--about[data-panels~="about"],
-.fx-experience[data-active-panel="team"] .fx-crt-screen--team[data-panels~="team"] {
-  opacity: 0.34;
-  filter: brightness(1.08) saturate(1.08);
-}
-.fx-crt-screen[data-mode="static"] .fx-crt-screen__glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(to bottom, transparent 0 7px, rgb(255 255 255 / 0.08) 8px, transparent 10px);
-  animation: fx-crt-glitch-sweep 5.5s steps(1, end) infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fx-crt-screen,
-  .fx-crt-screen__glass,
-  .fx-crt-screen__interference,
-  .fx-crt-screen__scanlines { animation: none !important; transition: none !important; }
-}
-@media (max-width: 1023px) {
-  .fx-crt-screen { opacity: 0.12; }
-  .fx-crt-screen__controls { display: none; }
+  width: 100%;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* The long community name should wrap cleanly instead of colliding with its icon. */
-.fx-community-type {
-  grid-template-columns: 26px 20px minmax(0, 1fr);
-  column-gap: 10px;
+.fx-crt-tv__controls--compact-left {
+  width: clamp(24px, 2.4vw, 36px);
+  padding-right: 6px;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  order: -1;
 }
+
+.fx-crt-tv__controls--rack-ears {
+  width: clamp(24px, 2.4vw, 36px);
+  padding-left: 4px;
+}
+
+/* Pilot Lamps */
+.fx-pilot-lamp {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.8);
+}
+
+.fx-pilot-lamp__core {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.fx-pilot-lamp--amber .fx-pilot-lamp__core {
+  background: #f59e0b;
+  box-shadow: 0 0 6px #f59e0b;
+}
+
+.fx-pilot-lamp--cyan .fx-pilot-lamp__core {
+  background: #00dcfa;
+  box-shadow: 0 0 6px #00dcfa;
+}
+
+.fx-pilot-lamp--tungsten .fx-pilot-lamp__core {
+  background: #fde68a;
+  box-shadow: 0 0 6px #fde68a;
+}
+
+/* Rotary Knobs */
+.fx-rotary-knob {
+  border-radius: 50%;
+  background: linear-gradient(145deg, #101317, #262c36);
+  border: 1.5px solid #0d1014;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.8),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.fx-rotary-knob--large {
+  width: clamp(16px, 1.5vw, 24px);
+  height: clamp(16px, 1.5vw, 24px);
+}
+
+.fx-rotary-knob--small {
+  width: clamp(12px, 1.1vw, 17px);
+  height: clamp(12px, 1.1vw, 17px);
+}
+
+.fx-rotary-knob__face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #3a424e 0%, #15191f 70%);
+}
+
+.fx-rotary-knob__notch {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 1.5px;
+  height: 3.5px;
+  background: #d4dce4;
+  transform: translateX(-50%);
+  border-radius: 1px;
+}
+
+/* Push Buttons */
+.fx-button-bank {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fx-crt-tv__controls--horizontal-bottom .fx-button-bank {
+  flex-direction: row;
+}
+
+.fx-hw-btn {
+  display: block;
+  width: clamp(10px, 1vw, 16px);
+  height: 4px;
+  background: linear-gradient(180deg, #323842 0%, #16181d 100%);
+  border: 1px solid #0d0f12;
+  border-radius: 1px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Speaker Grille Louvers */
+.fx-speaker-grille {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+  width: 80%;
+  opacity: 0.65;
+}
+
+.fx-speaker-grille span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: #000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Model Stamp */
+.fx-model-stamp {
+  font-family: var(--font-mono), monospace;
+  font-size: 5px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Subtle, Asynchronous Randomized Analog Glitch Routines
+   ========================================================================== */
+
+/* TV-1: Occasional subtle micro-flicker */
+.fx-crt-tv[data-glitch="flicker"] .fx-crt-tv__screen-tube {
+  animation: fx-tv-flicker 14s steps(1, end) infinite;
+}
+
+/* TV-2 & TV-7: Occasional horizontal sync roll line */
+.fx-crt-tv[data-glitch="roll"] .fx-crt-tv__glitch-layer {
+  animation: fx-tv-roll 19s steps(1, end) infinite;
+}
+
+/* TV-3: Brief faint noise burst */
+.fx-crt-tv[data-glitch="static-burst"] .fx-crt-tv__glitch-layer {
+  animation: fx-tv-static 23s steps(1, end) infinite;
+}
+
+/* TV-4: Subtle buffering status pulse */
+.fx-crt-tv[data-glitch="buffer-pulse"] .fx-status-beacon {
+  animation: fx-tv-beacon 2.6s ease-in-out infinite;
+}
+
+/* TV-5: Gentle phosphor bloom */
+.fx-crt-tv[data-glitch="phosphor-bloom"] .fx-crt-tv__phosphor-screen {
+  animation: fx-tv-bloom 21s ease-in-out infinite;
+}
+
+/* TV-6: Intermittent carrier drift */
+.fx-crt-tv[data-glitch="carrier-drift"] .fx-crt-tv__display {
+  animation: fx-tv-drift 17s steps(1, end) infinite;
+}
+
+@keyframes fx-tv-flicker {
+  0%, 93%, 97%, 100% { filter: brightness(1); }
+  94% { filter: brightness(0.85); }
+  95% { filter: brightness(1.14); }
+  96% { filter: brightness(0.92); }
+}
+
+@keyframes fx-tv-roll {
+  0%, 88%, 100% { opacity: 0; transform: translateY(0); }
+  89% {
+    opacity: 0.45;
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+    transform: translateY(-80%);
+  }
+  91% {
+    opacity: 0.25;
+    transform: translateY(80%);
+  }
+  92% { opacity: 0; }
+}
+
+@keyframes fx-tv-static {
+  0%, 94%, 100% { opacity: 0; }
+  95% {
+    opacity: 0.35;
+    background: repeating-radial-gradient(ellipse at 40% 40%, rgba(255, 255, 255, 0.6) 0 0.5px, transparent 0.7px 2px);
+  }
+  96% {
+    opacity: 0.18;
+    background: repeating-linear-gradient(3deg, rgba(255, 255, 255, 0.4) 0 1px, transparent 1px 3px);
+  }
+  97% { opacity: 0; }
+}
+
+@keyframes fx-tv-beacon {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 9px #00dcfa; }
+}
+
+@keyframes fx-tv-bloom {
+  0%, 90%, 100% { filter: brightness(1); }
+  91% { filter: brightness(1.22); }
+  93% { filter: brightness(0.95); }
+  95% { filter: brightness(1.05); }
+}
+
+@keyframes fx-tv-drift {
+  0%, 92%, 100% { transform: translateY(0); }
+  93% { transform: translateY(-1.5px) skewX(0.4deg); }
+  94% { transform: translateY(1px) skewX(-0.3deg); }
+  95% { transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Responsive Natural 3D TV Coordinates
+   ========================================================================== */
+
+/* TV-1: Ceiling Hanging Studio Monitor (Upper Left-Center) */
+.fx-tv--ceiling-left {
+  top: -3%;
+  left: 19%;
+  width: clamp(260px, 24vw, 380px);
+}
+
+/* TV-2: Ceiling Security Monitor (Upper Right) */
+.fx-tv--ceiling-right {
+  top: 3%;
+  left: 71%;
+  width: clamp(220px, 21vw, 330px);
+}
+
+/* TV-3: Cantilevered Shelf Unit (Mid-Left, Partially Cropped) */
+.fx-tv--shelf-left {
+  top: 36%;
+  left: -3%;
+  width: clamp(235px, 22vw, 350px);
+}
+
+/* TV-4: Master Desk Console (Lower Right Foreground) */
+.fx-tv--desk-right {
+  top: 55%;
+  left: 67%;
+  width: clamp(285px, 27vw, 440px);
+}
+
+/* TV-5: Low Console Cabinet (Lower Left Foreground, Partially Cropped) */
+.fx-tv--console-left {
+  top: 71%;
+  left: 5%;
+  width: clamp(255px, 24vw, 395px);
+}
+
+/* TV-6: Rack-Mount Sub-Monitor (Center-Right Background) */
+.fx-tv--rack-center {
+  top: 27%;
+  left: 47%;
+  width: clamp(165px, 15vw, 245px);
+}
+
+/* FLUXON — Retro CRT room background */
+
+.retro-room-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  background-color: #080807;
+  background-image: url("/images/Home.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Subtle CRT scanlines */
+.retro-room-static {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.35) 4px
+  );
+}
+
+/* Dark overlay for readable content */
+.retro-room-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.38),
+    transparent 55%,
+    rgba(0, 0, 0, 0.32)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-room-static {
+    display: none;
+  }
+}
+
+
+/* TV-7: High Corner Suspension (Far Top-Right, Partially Cropped) */
+.fx-tv--ceiling-far-right {
+  top: -8%;
+  left: 87%;
+  width: clamp(175px, 16vw, 265px);
+}
+
+/* TV-8: Background Utility Shelf (Upper Left) */
+.fx-tv--shelf-high-left {
+  top: 14%;
+  left: 2%;
+  width: clamp(155px, 14vw, 235px);
+}
+
+/* Room Vignette Overlay: Preserves foreground copy readability */
+.fx-signal-room__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(6, 7, 9, 0.38) 100%),
+    linear-gradient(180deg, rgba(6, 7, 9, 0.28) 0%, transparent 22% 78%, rgba(6, 7, 9, 0.42) 100%);
+}
+
+[data-theme="light"] .fx-signal-room__vignette {
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(240, 244, 248, 0.45) 100%),
+    linear-gradient(180deg, rgba(240, 244, 248, 0.3) 0%, transparent 25% 75%, rgba(240, 244, 248, 0.4) 100%);
+}
+
+/* Responsive adjustments for Tablet and Mobile */
+@media (max-width: 1023px) {
+  .fx-crt-tv {
+    opacity: 0.26;
+  }
+
+  [data-theme="light"] .fx-crt-tv {
+    opacity: 0.10;
+  }
+
+  .fx-tv--ceiling-left { top: 0%; left: 12%; width: 42vw; }
+  .fx-tv--ceiling-right { top: 4%; left: 62%; width: 38vw; }
+  .fx-tv--shelf-left { top: 40%; left: -6%; width: 36vw; }
+  .fx-tv--desk-right { top: 58%; left: 56%; width: 44vw; }
+  .fx-tv--console-left { top: 76%; left: 0%; width: 38vw; }
+  .fx-tv--rack-center { top: 28%; left: 42%; width: 28vw; }
+  .fx-tv--ceiling-far-right { display: none; }
+  .fx-tv--shelf-high-left { top: 16%; left: 0%; width: 26vw; }
+}
+
+@media (max-width: 700px) {
+  .fx-crt-tv {
+    opacity: 0.18;
+  }
+
+  [data-theme="light"] .fx-crt-tv {
+    opacity: 0.08;
+  }
+
+  .fx-tv--ceiling-left { top: 2%; left: 5%; width: 62vw; }
+  .fx-tv--ceiling-right { top: 6%; left: 55%; width: 52vw; }
+  .fx-tv--shelf-left { top: 42%; left: -10%; width: 48vw; }
+  .fx-tv--desk-right { top: 64%; left: 45%; width: 56vw; }
+  .fx-tv--console-left { top: 80%; left: -5%; width: 52vw; }
+  .fx-tv--rack-center { display: none; }
+  .fx-tv--shelf-high-left { display: none; }
+}
+
+/* Reduced Motion and Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .fx-signal-room,
+  .fx-crt-tv,
+  .fx-cable-drop,
+  .fx-room-shelf,
+  .fx-room-desk,
+  .fx-room-riser,
+  .fx-signal-room__conduit {
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fx-crt-tv__screen-tube,
+  .fx-crt-tv__glitch-layer,
+  .fx-status-beacon,
+  .fx-crt-tv__phosphor-screen,
+  .fx-crt-tv__display {
+    animation: none !important;
+  }
+}
+
+/* Background tab pause handling */
+.fx-signal-room[data-paused="true"] *,
+.fx-signal-room[data-paused="true"] *::before,
+.fx-signal-room[data-paused="true"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Pause background decorative work while CrtIntro is active in foreground */
+.fluxon-intro-active .fx-signal-room,
+.fluxon-intro-active .fx-signal-room * {
+  animation-play-state: paused !important;
+}
+
+/* Community type wrap refinement */
 .fx-community-type h3 {
   max-width: 230px;
   font-size: clamp(15px, 1.1vw, 17px);
@@ -4601,20 +4591,8 @@ body {
   overflow-wrap: normal;
   word-break: normal;
 }
+
 @media (min-width: 1024px) {
   .fx-community-type h3 { max-width: 225px; }
 }
 
-/* Startup performance: pause decorative background work while the CRT intro is covering the page. */
-.fluxon-intro-active .fx-crt-screen,
-.fluxon-intro-active .fx-crt-screen *,
-.fluxon-intro-active .fx-crt-screen *::before,
-.fluxon-intro-active .fx-crt-screen *::after {
-  animation-play-state: paused !important;
-}
-
-/* Keep the large background displays on the compositor during cursor parallax. */
-.fx-crt-screen {
-  will-change: transform;
-  backface-visibility: hidden;
-}

@@ -74,9 +74,9 @@ export default function CommunitiesPage() {
         </section>
 
         {/* SECTION A: JOIN OUR COMMUNITY (PROMINENT WHATSAPP CTA) */}
-        <section className="p-8 sm:p-14 bg-surface border-2 border-cyan-electric/40 editorial-box relative overflow-hidden">
-          {/* Subtle background glow */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-electric/10 rounded-full blur-3xl pointer-events-none" />
+        <section className="p-8 sm:p-14 bg-surface border border-surface-border editorial-box relative overflow-hidden">
+          {/* Subtle warm amber background accent */}
+          <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/[0.03] rounded-full blur-3xl pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             <div className="lg:col-span-8 space-y-4">

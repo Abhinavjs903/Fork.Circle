@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import EcosystemNetwork from "@/components/home/EcosystemNetwork";
-import CrtSignalField from "@/components/home/CrtSignalField";
 import PartnershipEnquiryForm from "@/components/home/PartnershipEnquiryForm";
 
 const PANELS = [
@@ -411,8 +410,6 @@ export default function SponsorshipExperience() {
       className="fx-experience"
       data-active-panel={PANELS[activeIndex].id}
     >
-      <div className="fx-experience__ambient" aria-hidden="true" />
-      <CrtSignalField />
       <div className="fx-experience__track" ref={trackRef}>
         <section
           className="fx-panel fx-panel--home fx-panel-scroll"
