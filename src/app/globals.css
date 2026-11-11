@@ -4754,3 +4754,32 @@ html[data-theme="light"] .retro-room-background__image {
     transition: none;
   }
 }
+
+/* Explicit opacity keyframes make the old room fade out while the next fades in. */
+.retro-room-background__image--active {
+  animation: fluxon-room-fade-in 680ms ease both;
+}
+
+.retro-room-background__image--previous {
+  animation: fluxon-room-fade-out 680ms ease both;
+}
+
+@keyframes fluxon-room-fade-in {
+  from { opacity: 0; }
+  to { opacity: 0.44; }
+}
+
+@keyframes fluxon-room-fade-out {
+  from { opacity: 0.44; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-room-background__image--active,
+  .retro-room-background__image--previous {
+    animation: none;
+  }
+
+  .retro-room-background__image--active { opacity: 0.44; }
+  .retro-room-background__image--previous { opacity: 0; }
+}
