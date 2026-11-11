@@ -60,7 +60,9 @@ const requiredFields: (keyof FormFields)[] = [
 export default function PartnershipEnquiryForm() {
   const [fields, setFields] = useState(initialFields);
   const [errors, setErrors] = useState<Partial<Record<keyof FormFields, string>>>({});
-  const [notice, setNotice] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const pendingValidationFocus = useRef(false);
 
   useEffect(() => {
@@ -72,11 +74,13 @@ export default function PartnershipEnquiryForm() {
   const updateField = (name: keyof FormFields, value: string) => {
     setFields((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined }));
-    setNotice(false);
+    setNotice(null);
+    setServerError(null);
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setServerError(null);
     const nextErrors: Partial<Record<keyof FormFields, string>> = {};
 
     requiredFields.forEach((name) => {
@@ -85,17 +89,17 @@ export default function PartnershipEnquiryForm() {
 
     if (
       fields.email.trim() &&
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())
+      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(fields.email.trim())
     ) {
       nextErrors.email = "Enter a valid email address.";
     }
 
     if (
       fields.audienceSize &&
-      (!Number.isFinite(Number(fields.audienceSize)) ||
+      (!Number.isSafeInteger(Number(fields.audienceSize)) ||
         Number(fields.audienceSize) < 1)
     ) {
-      nextErrors.audienceSize = "Enter a number greater than zero.";
+      nextErrors.audienceSize = "Enter a whole number greater than zero.";
     }
 
     setErrors(nextErrors);
@@ -104,7 +108,28 @@ export default function PartnershipEnquiryForm() {
       return;
     }
 
-    setNotice(true);
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/collaborate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fields),
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        setServerError(result.message || "Unable to submit your enquiry.");
+        if (result.errors) setErrors(result.errors);
+        return;
+      }
+
+      setNotice(result.referenceId);
+      setFields(initialFields);
+    } catch {
+      setServerError("Network error. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputClass = (name: keyof FormFields) =>
@@ -128,13 +153,15 @@ export default function PartnershipEnquiryForm() {
         <div className="fx-form__notice" role="status">
           <CheckCircle2 aria-hidden="true" />
           <p>
-            Your enquiry is ready, but online submission is not connected yet.
-            Please email{" "}
-            <a href={`mailto:${siteConfig.contact.partnershipsEmail}`}>
-              {siteConfig.contact.partnershipsEmail}
-            </a>{" "}
-            to reach the team.
+            Your enquiry has been saved. Reference ID: <strong>{notice}</strong>.
+            Keep this ID for future follow-up.
           </p>
+        </div>
+      )}
+
+      {serverError && (
+        <div className="fx-form__notice" role="alert">
+          <p>{serverError}</p>
         </div>
       )}
 
@@ -300,8 +327,8 @@ export default function PartnershipEnquiryForm() {
 
       <div className="fx-form__footer">
         <p>Enquiries will be reviewed by the FLUXON team. Support is not guaranteed.</p>
-        <button className="fx-button fx-button--primary" type="submit">
-          Prepare Enquiry <ArrowUpRight aria-hidden="true" />
+        <button className="fx-button fx-button--primary" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Submitting..." : "Submit Enquiry"} <ArrowUpRight aria-hidden="true" />
         </button>
       </div>
     </form>
