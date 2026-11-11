@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { siteConfig } from "@/config/site";
 
 const roles = [
   "Hackathon Organiser",
