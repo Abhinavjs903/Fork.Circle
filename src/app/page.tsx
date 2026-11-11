@@ -1,7 +1,6 @@
 
 import React from "react";
 import SponsorshipExperience from "@/components/home/SponsorshipExperience";
-import CrtIntro from "@/components/home/CrtIntro";
 import RetroRoomBackground from "@/components/layout/RetroRoomBackground";
 
 export const metadata = {
@@ -17,8 +16,8 @@ export default function HomePage() {
       <RetroRoomBackground />
 
       {/* Main homepage content */}
+      {/* Main experience starts after a short, lightweight background settle delay. */}
       <div className="relative z-10">
-        <CrtIntro />
         <SponsorshipExperience />
       </div>
     </div>
