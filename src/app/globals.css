@@ -4429,7 +4429,8 @@ body {
   width: clamp(165px, 15vw, 245px);
 }
 
-/* FLUXON — Retro CRT room background */
+/* FLUXON — Retro CRT room background
+   Keep the artwork on its own layer so opacity never dims the page content. */
 
 .retro-room-background {
   position: fixed;
@@ -4437,42 +4438,84 @@ body {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  isolation: isolate;
+  background: #080807;
+}
 
-  background-color: #080807;
+.retro-room-background::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
   background-image: url("/images/Home.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  opacity: 0.58;
 }
 
-/* Subtle CRT scanlines */
+/* Static scanlines stay restrained to avoid unnecessary visual noise. */
 .retro-room-static {
   position: absolute;
   inset: 0;
-  opacity: 0.12;
+  opacity: 0.055;
   background: repeating-linear-gradient(
     to bottom,
     transparent 0px,
     transparent 3px,
-    rgba(0, 0, 0, 0.35) 4px
+    rgba(0, 0, 0, 0.3) 4px
   );
 }
 
-/* Dark overlay for readable content */
+/* Dark readability veil: image remains visible without competing with copy. */
 .retro-room-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.38),
-    transparent 55%,
-    rgba(0, 0, 0, 0.32)
-  );
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.22) 52%, rgba(0, 0, 0, 0.44)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.16), transparent 38%, rgba(0, 0, 0, 0.3));
+}
+
+/* Light mode intentionally uses a clean, flat surface instead of the room image. */
+html[data-theme="light"] .retro-room-background {
+  background: #eef2f4;
+}
+
+html[data-theme="light"] .retro-room-background::before,
+html[data-theme="light"] .retro-room-static,
+html[data-theme="light"] .retro-room-vignette {
+  display: none;
+}
+
+/* Reveal the page copy after the background has had 500ms to settle.
+   Opacity-only animation avoids layout work and replaces the heavy CRT intro. */
+.fx-experience {
+  animation: fluxon-content-reveal 260ms ease-out 500ms both;
+}
+
+@keyframes fluxon-content-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Slightly improve small supporting copy and section labels for readability. */
+.fx-eyebrow {
+  font-size: 10px;
+}
+
+.fx-home__supporting {
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.7;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .retro-room-static {
     display: none;
+  }
+
+  .fx-experience {
+    animation: none;
+    opacity: 1;
   }
 }
 
