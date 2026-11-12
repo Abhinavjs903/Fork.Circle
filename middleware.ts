@@ -1,5 +1,5 @@
-import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { verifyAdminAccessGrant } from "@/lib/admin-access";
 
 const adminEmails = (process.env.FLUXON_ADMIN_EMAILS ?? "")
   .split(",")
@@ -13,75 +13,34 @@ function preventCaching(response: NextResponse) {
   return response;
 }
 
-function clearSupabaseCookies(request: NextRequest, response: NextResponse) {
-  for (const cookie of request.cookies.getAll()) {
-    if (cookie.name.startsWith("sb-")) {
-      response.cookies.set(cookie.name, "", {
-        path: "/",
-        maxAge: 0,
-        expires: new Date(0),
-        sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
-      });
-    }
-  }
-}
-
 export async function middleware(request: NextRequest) {
-  const isLoginPage = request.nextUrl.pathname === "/admin/login";
+  const path = request.nextUrl.pathname;
   const response = NextResponse.next({ request });
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  if (!url || !anonKey) {
-    if (isLoginPage) return preventCaching(response);
-    return preventCaching(
-      NextResponse.redirect(new URL("/admin/login?error=configuration", request.url))
-    );
-  }
+  if (path === "/admin/login") return preventCaching(response);
 
-  // Logout marker blocks stale Supabase sessions until a fresh login clears it.
-  const signedOut = request.cookies.get("fluxon_admin_signed_out")?.value === "1";
-  if (signedOut) {
-    if (isLoginPage) return preventCaching(response);
-    return preventCaching(NextResponse.redirect(new URL("/admin/login", request.url)));
-  }
-
-  const supabase = createServerClient(url, anonKey, {
-    cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
-      setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        cookiesToSet.forEach(({ name, value, options }) =>
-          response.cookies.set(name, value, options)
-        );
-      },
-    },
-  });
-
-  const { data: { user } } = await supabase.auth.getUser();
-  const isAdmin = Boolean(
-    user?.email && adminEmails.includes(user.email.trim().toLowerCase())
+  const secret = process.env.SUPABASE_SECRET_KEY;
+  const grant = request.cookies.get("fluxon_admin_access")?.value;
+  const valid = Boolean(
+    secret &&
+    grant &&
+    await verifyAdminAccessGrant(grant, secret, adminEmails)
   );
 
-  if (isLoginPage && isAdmin) {
-    return preventCaching(NextResponse.redirect(new URL("/admin", request.url)));
-  }
-
-  if (!isLoginPage && !isAdmin) {
+  if (!valid) {
     const loginUrl = new URL("/admin/login", request.url);
-    if (user) loginUrl.searchParams.set("error", "unauthorized");
     return preventCaching(NextResponse.redirect(loginUrl));
   }
 
-  // One successful request is allowed after sign-in. Expire the Supabase
-  // cookies in its response, so the next full page load must authenticate again.
-  if (!isLoginPage && isAdmin) {
-    clearSupabaseCookies(request, response);
-  }
-
+  // Consume the signed one-time grant on the first dashboard request.
+  response.cookies.set("fluxon_admin_access", "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/admin",
+    maxAge: 0,
+    expires: new Date(0),
+  });
   return preventCaching(response);
 }
 
