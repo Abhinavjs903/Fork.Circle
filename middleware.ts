@@ -38,10 +38,9 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  // A logout navigation gets one final server-side sign-out pass. This clears
-  // any auth cookies that survived the logout API response before login renders.
+  // Do not let a stale session redirect the immediate post-logout navigation.
+  // The logout endpoint has already revoked the session and expired its cookies.
   if (isLoginPage && request.nextUrl.searchParams.get("signedOut") === "1") {
-    await supabase.auth.signOut();
     return response;
   }
 
