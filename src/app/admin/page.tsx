@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut, ShieldCheck } from "lucide-react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -16,15 +15,19 @@ export default function AdminDashboardPage() {
     setSignOutError("");
 
     try {
-      const supabase = createSupabaseBrowserClient();
-      const { error } = await supabase.auth.signOut();
+      const response = await fetch("/api/admin/logout", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      const result = await response.json();
 
-      if (error) {
-        throw error;
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Sign out failed. Please try again.");
       }
 
-      // Force a fresh request so middleware sees the cleared auth cookies.
-      window.location.assign("/admin/login");
+      // A full navigation makes the next request use the cleared server cookies.
+      window.location.replace("/admin/login?signedOut=1");
     } catch (err) {
       setSignOutError(
         err instanceof Error ? err.message : "Sign out failed. Please try again."
