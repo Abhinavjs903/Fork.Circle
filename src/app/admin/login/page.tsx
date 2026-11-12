@@ -26,8 +26,18 @@ function AdminLoginForm() {
 
       if (signInError) throw signInError;
 
-      router.replace("/admin");
-      router.refresh();
+      // Remove the server-enforced signed-out marker only after credentials
+      // have been accepted and a fresh Supabase session has been created.
+      const clearLogout = await fetch("/api/admin/logout", {
+        method: "DELETE",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      if (!clearLogout.ok) {
+        throw new Error("Signed in, but could not initialise the admin session. Please try again.");
+      }
+
+      window.location.replace("/admin");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to sign in. Try again.");
     } finally {
