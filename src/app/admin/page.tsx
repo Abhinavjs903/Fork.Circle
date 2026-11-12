@@ -8,13 +8,29 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 export default function AdminDashboardPage() {
   const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState("");
 
   async function handleSignOut() {
+    if (signingOut) return;
     setSigningOut(true);
-    const supabase = createSupabaseBrowserClient();
-    await supabase.auth.signOut();
-    router.replace("/admin/login");
-    router.refresh();
+    setSignOutError("");
+
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        throw error;
+      }
+
+      // Force a fresh request so middleware sees the cleared auth cookies.
+      window.location.assign("/admin/login");
+    } catch (err) {
+      setSignOutError(
+        err instanceof Error ? err.message : "Sign out failed. Please try again."
+      );
+      setSigningOut(false);
+    }
   }
 
   return (
@@ -26,10 +42,22 @@ export default function AdminDashboardPage() {
             <h1 className="mt-3 text-3xl font-semibold tracking-tight">Admin dashboard</h1>
             <p className="mt-2 text-sm text-white/50">Private workspace for authorised team members.</p>
           </div>
-          <button onClick={handleSignOut} disabled={signingOut} className="inline-flex items-center gap-2 border border-white/15 px-4 py-2.5 text-sm text-white/75 hover:border-cyan-300 hover:text-cyan-200 disabled:opacity-50">
-            <LogOut size={16} /> {signingOut ? "Signing out..." : "Sign out"}
+          <button
+            type="button"
+            onClick={handleSignOut}
+            disabled={signingOut}
+            className="inline-flex items-center gap-2 border border-white/15 px-4 py-2.5 text-sm text-white/75 hover:border-cyan-300 hover:text-cyan-200 disabled:cursor-wait disabled:opacity-50"
+          >
+            <LogOut size={16} />
+            {signingOut ? "Signing out..." : "Sign out"}
           </button>
         </header>
+
+        {signOutError && (
+          <p role="alert" className="mt-5 border border-red-400/30 bg-red-400/5 p-3 text-sm text-red-200">
+            Could not sign out: {signOutError}
+          </p>
+        )}
 
         <section className="mt-10 border border-cyan-300/20 bg-cyan-300/[0.04] p-6">
           <div className="flex items-center gap-3 text-cyan-200">
