@@ -27,16 +27,7 @@ export default function AdminLoginPage() {
       if (signInError) throw signInError;
 
       const { data: { user } } = await supabase.auth.getUser();
-      const allowedEmails = (process.env.NEXT_PUBLIC_FLUXON_ADMIN_EMAILS ?? "")
-        .split(",")
-        .map((value) => value.trim().toLowerCase())
-        .filter(Boolean);
-
-      // Client-side check improves UX; middleware remains the actual access gate.
-      if (!user?.email || !allowedEmails.includes(user.email.toLowerCase())) {
-        await supabase.auth.signOut();
-        throw new Error("This account is not authorised for the FLUXON admin portal.");
-      }
+      // Middleware verifies the signed-in user's email against the server-only admin allowlist.
 
       router.replace("/admin");
       router.refresh();
