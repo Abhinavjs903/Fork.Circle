@@ -16,6 +16,8 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/admin/login?error=configuration", request.url));
   }
 
+  const isLoginPage = request.nextUrl.pathname === "/admin/login";
+
   const supabase = createServerClient(url, anonKey, {
     cookies: {
       getAll() {
@@ -36,12 +38,17 @@ export async function middleware(request: NextRequest) {
     },
   });
 
+  // A logout navigation gets one final server-side sign-out pass. This clears
+  // any auth cookies that survived the logout API response before login renders.
+  if (isLoginPage && request.nextUrl.searchParams.get("signedOut") === "1") {
+    await supabase.auth.signOut();
+    return response;
+  }
+
   const { data: { user } } = await supabase.auth.getUser();
   const isAdmin = Boolean(
     user?.email && adminEmails.includes(user.email.trim().toLowerCase())
   );
-  const isLoginPage = request.nextUrl.pathname === "/admin/login";
-
   if (isLoginPage && isAdmin) {
     return NextResponse.redirect(new URL("/admin", request.url));
   }
