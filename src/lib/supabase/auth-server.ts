@@ -1,0 +1,35 @@
+import "server-only";
+import { createServerClient } from "@supabase/ssr";
+import { cookies } from "next/headers";
+
+export function createSupabaseAuthServerClient() {
+  const cookieStore = cookies();
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url || !anonKey) {
+    throw new Error("Missing Supabase public environment variables.");
+  }
+
+  return createServerClient(url, anonKey, {
+    cookies: {
+      get(name: string) {
+        return cookieStore.get(name)?.value;
+      },
+      set(name: string, value: string, options: Record<string, unknown>) {
+        try {
+          cookieStore.set({ name, value, ...(options as object) });
+        } catch {
+          // Middleware refreshes cookies when server components cannot write them.
+        }
+      },
+      remove(name: string, options: Record<string, unknown>) {
+        try {
+          cookieStore.set({ name, value: "", ...(options as object), maxAge: 0 });
+        } catch {
+          // Middleware refreshes cookies when server components cannot write them.
+        }
+      },
+    },
+  });
+}
