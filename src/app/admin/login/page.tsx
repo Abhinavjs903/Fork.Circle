@@ -1,10 +1,10 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
-export default function AdminLoginPage() {
+function AdminLoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
@@ -25,9 +25,6 @@ export default function AdminLoginPage() {
       });
 
       if (signInError) throw signInError;
-
-      const { data: { user } } = await supabase.auth.getUser();
-      // Middleware verifies the signed-in user's email against the server-only admin allowlist.
 
       router.replace("/admin");
       router.refresh();
@@ -95,5 +92,19 @@ export default function AdminLoginPage() {
         <p className="mt-6 text-center text-[11px] text-white/35">Private access · No public registration</p>
       </section>
     </main>
+  );
+}
+
+export default function AdminLoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-[#08090b] text-white flex items-center justify-center">
+          <p className="font-mono text-xs tracking-widest text-cyan-300">LOADING ADMIN ACCESS...</p>
+        </main>
+      }
+    >
+      <AdminLoginForm />
+    </Suspense>
   );
 }
