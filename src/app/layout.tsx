@@ -33,10 +33,10 @@ export const metadata: Metadata = {
     "startups",
     "college tech societies",
     "developer relations",
-    "FLUXON",
+    "FORKED",
   ],
-  authors: [{ name: "FLUXON Community" }],
-  creator: "FLUXON",
+  authors: [{ name: "FORKED Community" }],
+  creator: "FORKED",
   openGraph: {
     type: "website",
     locale: "en_US",
