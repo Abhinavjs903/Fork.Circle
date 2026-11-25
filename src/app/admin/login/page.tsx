@@ -49,7 +49,7 @@ function AdminLoginForm() {
   return (
     <main className="min-h-screen bg-[#08090b] text-white flex items-center justify-center px-5 py-16">
       <section className="w-full max-w-md border border-white/10 bg-[#0e1014] p-8 shadow-2xl">
-        <p className="font-mono text-xs tracking-[0.28em] text-cyan-300">FLUXON / INTERNAL</p>
+        <p className="font-mono text-xs tracking-[0.28em] text-cyan-300">FORKED / INTERNAL</p>
         <h1 className="mt-5 text-3xl font-semibold tracking-tight">Admin access</h1>
         <p className="mt-2 text-sm text-white/55">Sign in with your authorised team account.</p>
         {queryError === "unauthorized" && (
