@@ -41,7 +41,7 @@ export function Header() {
 
   return (
     <header className="fx-secondary-header">
-      <Link href="/" className="fx-secondary-header__brand" aria-label="FLUXON home">
+      <Link href="/" className="fx-secondary-header__brand" aria-label="FORKED home">
         <span>F</span>
         <strong>{siteConfig.name}</strong>
       </Link>
