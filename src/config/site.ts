@@ -35,19 +35,19 @@ export interface PartnerCommunity {
 }
 
 export const siteConfig = {
-  name: "FLUXON",
+  name: "FORKED",
   tagline: "BUILD. CONNECT. COLLABORATE.",
   heroSmallText: "AN INDEPENDENT TECHNOLOGY COMMUNITY",
   heroHeadline: "WHERE BUILDERS CONNECT AND IDEAS MOVE FORWARD.",
   heroDescription:
-    "FLUXON brings together developers, innovators, communities and industry partners to create opportunities, support hackathons and build meaningful collaborations.",
+    "FORKED brings together developers, innovators, communities and industry partners to create opportunities, support hackathons and build meaningful collaborations.",
   brandPositioning:
-    "FLUXON is a technology community that connects developers, students, hackathon organizers, startups, colleges and industry partners. We support technology communities and hackathon organizers through sponsorship acquisition, promotional partnerships, industry connections, speakers, mentors and collaborative opportunities. Our goal is to create an ecosystem where people and organizations can build meaningful connections.",
+    "FORKED is a technology community that connects developers, students, hackathon organizers, startups, colleges and industry partners. We support technology communities and hackathon organizers through sponsorship acquisition, promotional partnerships, industry connections, speakers, mentors and collaborative opportunities. Our goal is to create an ecosystem where people and organizations can build meaningful connections.",
   
   meta: {
-    title: "FLUXON — Hackathon Sponsorships & Partnerships",
+    title: "FORKED — Hackathon Sponsorships & Partnerships",
     description:
-      "FLUXON helps hackathons and communities connect with relevant sponsors, companies and partners.",
+      "FORKED helps hackathons and communities connect with relevant sponsors, companies and partners.",
     url: "https://fluxon.community",
   },
 
@@ -98,7 +98,7 @@ export const siteConfig = {
       shortSummary:
         "Sponsor outreach, partnership coordination, event promotion and ecosystem connections.",
       description:
-        "We serve as the connective layer for hackathon organizers. From structuring sponsor pitch decks and identifying prospective industry backers to coordinating multi-community announcements and technical workshops, FLUXON ensures hackathons achieve their target builder attendance and logistical support.",
+        "We serve as the connective layer for hackathon organizers. From structuring sponsor pitch decks and identifying prospective industry backers to coordinating multi-community announcements and technical workshops, FORKED ensures hackathons achieve their target builder attendance and logistical support.",
       deliverables: [
         "Curated outreach to active technology sponsors and venture funds",
         "Ecosystem cross-promotion across 15+ student developer networks",
@@ -113,7 +113,7 @@ export const siteConfig = {
       shortSummary:
         "Connect organizers with companies interested in financially supporting hackathons and technical events.",
       description:
-        "Securing capital is the number one bottleneck for high-impact technical initiatives. FLUXON establishes transparent dialogues with corporations seeking developer relations (DevRel) presence, brand elevation, and engineering recruitment opportunities.",
+        "Securing capital is the number one bottleneck for high-impact technical initiatives. FORKED establishes transparent dialogues with corporations seeking developer relations (DevRel) presence, brand elevation, and engineering recruitment opportunities.",
       deliverables: [
         "Direct sponsor introduction pipelines with verified DevRel budgets",
         "Sponsorship tier customization and ROI packaging",
@@ -143,7 +143,7 @@ export const siteConfig = {
       shortSummary:
         "Connect organizers with industry professionals, founders, engineers and technical speakers.",
       description:
-        "High-caliber mentorship transforms a hackathon from a simple competition into an accelerator of talent. FLUXON maintains an extensive network of senior software engineers, venture capitalists, technical founders, and open-source maintainers.",
+        "High-caliber mentorship transforms a hackathon from a simple competition into an accelerator of talent. FORKED maintains an extensive network of senior software engineers, venture capitalists, technical founders, and open-source maintainers.",
       deliverables: [
         "Keynote speakers on AI, systems design, and product engineering",
         "Hands-on mentors for 1-on-1 code reviews and architecture guidance",
@@ -161,7 +161,7 @@ export const siteConfig = {
         "Maximize your reach across genuine software builders. Through coordinated multi-channel campaigns, curated newsletter highlights, and collaborative event announcements, we deliver engaged registrations rather than passive impressions.",
       deliverables: [
         "Dedicated broadcast across WhatsApp, Discord, and Telegram builder rings",
-        "Featured spotlight in FLUXON editorial digests and social feeds",
+        "Featured spotlight in FORKED editorial digests and social feeds",
         "Co-branded registration drives and custom digital flyers",
         "Live coverage and post-event highlight reels",
       ],
@@ -177,7 +177,7 @@ export const siteConfig = {
       deliverables: [
         "Inter-college collaboration frameworks and shared hackathon calendars",
         "Campus ambassador connections and joint technical hack nights",
-        "Access to FLUXON builder resources and sponsorship playbooks",
+        "Access to FORKED builder resources and sponsorship playbooks",
         "Priority participation for member students in partner events",
       ],
       idealFor: "ACM chapters, IEEE student branches, GDG clubs, coding societies",
@@ -207,7 +207,7 @@ export const siteConfig = {
       step: "04",
       title: "Partner Coordination",
       description:
-        "FLUXON mobilizes its network of tech sponsors, mentors, student leaders, and promotional channels.",
+        "FORKED mobilizes its network of tech sponsors, mentors, student leaders, and promotional channels.",
     },
     {
       step: "05",
@@ -383,10 +383,10 @@ export const siteConfig = {
       id: "opp-02",
       title: "Campus Community Lead Cohort",
       category: "Leadership Program",
-      organizer: "FLUXON Ecosystem",
+      organizer: "FORKED Ecosystem",
       deadline: "Rolling Applications",
       tag: "Fellowship",
-      description: "Represent FLUXON at your university: bring hackathon sponsorships and industry speakers to your campus.",
+      description: "Represent FORKED at your university: bring hackathon sponsorships and industry speakers to your campus.",
       linkText: "Apply as Campus Partner",
       href: "/collaborate",
     },
