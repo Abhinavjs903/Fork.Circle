@@ -25,7 +25,7 @@ import BackgroundGrid from "@/components/shared/BackgroundGrid";
 export const metadata = {
   title: "Connect — Team, Institutional Associations & Direct Channels",
   description:
-    "Get in touch with the FLUXON team. Connect via email, WhatsApp, LinkedIn, or explore our institutional associations.",
+    "Get in touch with the Fork Circle team. Connect via email, WhatsApp, LinkedIn, or explore our institutional associations.",
 };
 
 export default function ConnectPage() {
@@ -41,7 +41,7 @@ export default function ConnectPage() {
               DIRECT CHANNELS
             </Badge>
             <span className="font-mono text-xs uppercase tracking-widest text-offwhite-300">
-              // CONNECT WITH FLUXON
+              // CONNECT WITH Fork Circle
             </span>
           </div>
 
@@ -136,7 +136,7 @@ export default function ConnectPage() {
                 <Badge variant="outline">PLACEHOLDERS</Badge>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white uppercase">
-                PEOPLE BEHIND FLUXON
+                PEOPLE BEHIND Fork Circle
               </h2>
             </div>
             <p className="text-xs font-mono text-offwhite-300 max-w-sm">
