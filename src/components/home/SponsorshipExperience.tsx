@@ -184,7 +184,7 @@ export default function SponsorshipExperience() {
     setActiveIndex(index);
     window.history.replaceState(null, "", `#${panel.id}`);
     window.dispatchEvent(
-      new CustomEvent("fluxon-panel-change", {
+      new CustomEvent("forkcircle-panel-change", {
         detail: { index, id: panel.id },
       })
     );
@@ -368,7 +368,7 @@ export default function SponsorshipExperience() {
     };
 
     window.addEventListener(
-      "fluxon-nav",
+      "forkcircle-nav",
       handleExternalNavigation as EventListener
     );
     window.addEventListener("hashchange", handleHashChange);
@@ -380,7 +380,7 @@ export default function SponsorshipExperience() {
 
     return () => {
       window.removeEventListener(
-        "fluxon-nav",
+        "forkcircle-nav",
         handleExternalNavigation as EventListener
       );
       window.removeEventListener("hashchange", handleHashChange);
@@ -461,7 +461,7 @@ export default function SponsorshipExperience() {
               <span className="fx-eyebrow">
                 HACKATHON SPONSORSHIP · PARTNERSHIPS · COMMUNITIES
               </span>
-              <h1 id="home-heading">FLUXON</h1>
+              <h1 id="home-heading">Fork Circle</h1>
               <p className="fx-home__tagline">{siteConfig.tagline}</p>
               <p className="fx-home__description">
                 Powering hackathons through sponsorships, industry partnerships
@@ -476,14 +476,14 @@ export default function SponsorshipExperience() {
                   className="fx-button fx-button--primary"
                   onClick={() => navigateToPanel(1)}
                 >
-                  Collaborate with FLUXON <ArrowUpRight aria-hidden="true" />
+                  Collaborate with Fork Circle <ArrowUpRight aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   className="fx-button fx-button--secondary"
                   onClick={() => navigateToPanel(3)}
                 >
-                  Explore FLUXON <ArrowRight aria-hidden="true" />
+                  Explore Fork Circle <ArrowRight aria-hidden="true" />
                 </button>
               </div>
               
@@ -496,7 +496,7 @@ export default function SponsorshipExperience() {
             type="button"
             className="fx-panel__next"
             onClick={() => navigateToPanel(1)}
-            aria-label="Go to Partner with FLUXON"
+            aria-label="Go to Partner with Fork Circle"
           >
             <span>01 / 05</span>
             <ArrowDown aria-hidden="true" />
@@ -511,7 +511,7 @@ export default function SponsorshipExperience() {
           <div className="fx-panel__inner fx-partner">
             <header className="fx-section-heading">
               <div>
-                <span className="fx-eyebrow">02 / PARTNER WITH FLUXON</span>
+                <span className="fx-eyebrow">02 / PARTNER WITH Fork Circle</span>
                 <h2 id="partner-heading">LET&apos;S MAKE YOUR NEXT EVENT HAPPEN.</h2>
               </div>
               <p>
@@ -613,13 +613,13 @@ export default function SponsorshipExperience() {
           <div className="fx-panel__inner fx-about">
             <header className="fx-section-heading fx-section-heading--about">
               <div>
-                <span className="fx-eyebrow">04 / ABOUT FLUXON</span>
+                <span className="fx-eyebrow">04 / ABOUT Fork Circle</span>
                 <h2 id="about-heading">
                   MORE THAN CONNECTIONS. <span>WE BUILD COLLABORATIONS.</span>
                 </h2>
               </div>
               <p>
-                FLUXON bridges hackathon organisers, student communities and
+                Fork Circle bridges hackathon organisers, student communities and
                 the technology industry — helping the right people find a
                 reason to work together.
               </p>
@@ -666,7 +666,7 @@ export default function SponsorshipExperience() {
           <div className="fx-panel__inner fx-team">
             <div className="fx-team__intro">
               <span className="fx-eyebrow">05 / TEAM & LINKS</span>
-              <h2 id="team-heading">THE PEOPLE BEHIND FLUXON.</h2>
+              <h2 id="team-heading">THE PEOPLE BEHIND Fork Circle.</h2>
               <p>
                 We&apos;re building connections across the hackathon and
                 technology ecosystem. Team profiles will be shared here once
@@ -700,7 +700,7 @@ export default function SponsorshipExperience() {
               </div>
 
               <div className="fx-team__socials">
-                <span className="fx-eyebrow">FOLLOW FLUXON</span>
+                <span className="fx-eyebrow">FOLLOW Fork Circle</span>
                 {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => {
                   return (
                     <a
@@ -708,7 +708,7 @@ export default function SponsorshipExperience() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`FLUXON on ${label}`}
+                      aria-label={`Fork Circle on ${label}`}
                     >
                       <Icon aria-hidden="true" />
                       <span>{label}</span>
@@ -722,7 +722,7 @@ export default function SponsorshipExperience() {
             <div className="fx-team__closing">
               <Building2 aria-hidden="true" />
               <span>BUILD. CONNECT. COLLABORATE.</span>
-              <span>FLUXON / COMMUNITY & PARTNERSHIPS</span>
+              <span>Fork Circle / COMMUNITY & PARTNERSHIPS</span>
             </div>
           </div>
         </section>
