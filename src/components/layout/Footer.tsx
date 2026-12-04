@@ -44,7 +44,7 @@ export function Footer() {
             </div>
 
             <p className="text-offwhite-300 text-sm leading-relaxed max-w-md">
-              FORKED helps hackathons and communities discover relevant
+              Fork Circle helps hackathons and communities discover relevant
               sponsors, company partners and collaboration opportunities. We
               facilitate introductions; support is not guaranteed.
             </p>
@@ -124,7 +124,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 flex items-center justify-center bg-surface-elevated border border-surface-border text-offwhite-300 hover:text-cyan-electric hover:border-cyan-electric/50 transition-colors"
-                  aria-label="FORKED LinkedIn"
+                  aria-label="Fork Circle LinkedIn"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
@@ -133,7 +133,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 flex items-center justify-center bg-surface-elevated border border-surface-border text-offwhite-300 hover:text-cyan-electric hover:border-cyan-electric/50 transition-colors"
-                  aria-label="FORKED Instagram"
+                  aria-label="Fork Circle Instagram"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
@@ -142,7 +142,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 flex items-center justify-center bg-surface-elevated border border-surface-border text-offwhite-300 hover:text-cyan-electric hover:border-cyan-electric/50 transition-colors"
-                  aria-label="FORKED X/Twitter"
+                  aria-label="Fork Circle X/Twitter"
                 >
                   <Twitter className="w-4 h-4" />
                 </a>
@@ -151,7 +151,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 flex items-center justify-center bg-surface-elevated border border-surface-border text-offwhite-300 hover:text-cyan-electric hover:border-cyan-electric/50 transition-colors"
-                  aria-label="FORKED GitHub"
+                  aria-label="Fork Circle GitHub"
                 >
                   <Github className="w-4 h-4" />
                 </a>
