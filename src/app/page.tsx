@@ -4,9 +4,9 @@ import SponsorshipExperience from "@/components/home/SponsorshipExperience";
 import RetroRoomBackground from "@/components/layout/RetroRoomBackground";
 
 export const metadata = {
-  title: "FLUXON — Hackathon Sponsorships & Partnerships",
+  title: "Fork Circle — Hackathon Sponsorships & Partnerships",
   description:
-    "FLUXON helps hackathons and communities connect with relevant sponsors, companies and partners.",
+    "Fork Circle helps hackathons and communities connect with relevant sponsors, companies and partners.",
 };
 
 export default function HomePage() {
