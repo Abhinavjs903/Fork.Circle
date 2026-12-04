@@ -85,7 +85,7 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      console.error("[FLUXON INQUIRY INSERT ERROR]", error);
+      console.error("[Fork Circle INQUIRY INSERT ERROR]", error);
       return NextResponse.json(
         { success: false, message: "We could not save your enquiry. Please try again." },
         { status: 500 }
@@ -95,10 +95,10 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       referenceId,
-      message: "Your enquiry has been received. The FLUXON team will review it and contact you.",
+      message: "Your enquiry has been received. The Fork Circle team will review it and contact you.",
     });
   } catch (error) {
-    console.error("[FLUXON INQUIRY ERROR]", error);
+    console.error("[Fork Circle INQUIRY ERROR]", error);
     return NextResponse.json(
       { success: false, message: "Invalid request or unexpected server error." },
       { status: 400 }
