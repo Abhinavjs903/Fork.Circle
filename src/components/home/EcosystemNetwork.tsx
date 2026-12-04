@@ -26,7 +26,7 @@ const HOME_NODES: NetworkNode[] = [
 const COMMUNITY_NODES: NetworkNode[] = [
   { id: "student-developers", label: "Communities", x: 10, y: 49, kind: "partner" },
   { id: "hackathons", label: "Hackathon communities", x: 31, y: 14, kind: "partner" },
-  { id: "fluxon", label: "FLUXON", x: 50, y: 49, kind: "core" },
+  { id: "fork-circle", label: "Fork Circle", x: 50, y: 49, kind: "core" },
   { id: "technical-societies", label: "College technical societies", x: 69, y: 14, kind: "partner" },
   { id: "open-source", label: "Open source communities", x: 90, y: 49, kind: "partner" },
   { id: "innovation", label: "Builder & innovation communities", x: 50, y: 86, kind: "partner" },
@@ -54,8 +54,8 @@ export default function EcosystemNetwork({
       role="group"
       aria-label={
         variant === "home"
-          ? "Interactive FLUXON sponsorship ecosystem"
-          : "Interactive map of communities connected by FLUXON"
+          ? "Interactive Fork Circle sponsorship ecosystem"
+          : "Interactive map of communities connected by Fork Circle"
       }
       onPointerMove={(event) => {
         if (event.pointerType !== "mouse") return;
@@ -82,7 +82,7 @@ export default function EcosystemNetwork({
       >
         {nodes
           .filter((node) =>
-            variant === "home" ? node.kind !== "core" : node.id !== "fluxon"
+            variant === "home" ? node.kind !== "core" : node.id !== "fork-circle"
           )
           .map((node) => (
             <line
@@ -92,7 +92,7 @@ export default function EcosystemNetwork({
               x2={node.x}
               y2={node.y}
               className={
-                activeNode === node.id || activeNode === "fluxon"
+                activeNode === node.id || activeNode === "fork-circle"
                   ? "is-active"
                   : activeNode
                     ? "is-dimmed"
@@ -105,10 +105,10 @@ export default function EcosystemNetwork({
       <div
         className="fx-network__core"
         style={{ left: `${core.x}%`, top: `${core.y}%` }}
-        onPointerEnter={() => activate("fluxon")}
+        onPointerEnter={() => activate("fork-circle")}
       >
         <span className="fx-network__core-orbit" aria-hidden="true" />
-        <span>{variant === "home" ? "FLUXON" : "FLUXON"}</span>
+        <span>{variant === "home" ? "Fork Circle" : "Fork Circle"}</span>
         <small>{variant === "home" ? "THE CONNECTIVE LAYER" : "CONNECTING COMMUNITIES"}</small>
       </div>
 
@@ -118,7 +118,7 @@ export default function EcosystemNetwork({
           <button
             key={node.id}
             type="button"
-            className={`fx-network__node fx-network__node--${node.kind}${activeNode && activeNode !== node.id && activeNode !== "fluxon" ? " is-dimmed" : ""}${activeNode === node.id ? " is-active" : ""}`}
+            className={`fx-network__node fx-network__node--${node.kind}${activeNode && activeNode !== node.id && activeNode !== "fork-circle" ? " is-dimmed" : ""}${activeNode === node.id ? " is-active" : ""}`}
             style={{ left: `${node.x}%`, top: `${node.y}%` }}
             data-edge={node.x < 20 ? "left" : node.x > 80 ? "right" : undefined}
             onPointerEnter={() => activate(node.id)}
