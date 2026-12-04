@@ -35,20 +35,20 @@ export interface PartnerCommunity {
 }
 
 export const siteConfig = {
-  name: "FORKED",
+  name: "Fork Circle",
   tagline: "BUILD. CONNECT. COLLABORATE.",
   heroSmallText: "AN INDEPENDENT TECHNOLOGY COMMUNITY",
   heroHeadline: "WHERE BUILDERS CONNECT AND IDEAS MOVE FORWARD.",
   heroDescription:
-    "FORKED brings together developers, innovators, communities and industry partners to create opportunities, support hackathons and build meaningful collaborations.",
+    "Fork Circle brings together developers, innovators, communities and industry partners to create opportunities, support hackathons and build meaningful collaborations.",
   brandPositioning:
-    "FORKED is a technology community that connects developers, students, hackathon organizers, startups, colleges and industry partners. We support technology communities and hackathon organizers through sponsorship acquisition, promotional partnerships, industry connections, speakers, mentors and collaborative opportunities. Our goal is to create an ecosystem where people and organizations can build meaningful connections.",
+    "Fork Circle is a technology community that connects developers, students, hackathon organizers, startups, colleges and industry partners. We support technology communities and hackathon organizers through sponsorship acquisition, promotional partnerships, industry connections, speakers, mentors and collaborative opportunities. Our goal is to create an ecosystem where people and organizations can build meaningful connections.",
   
   meta: {
-    title: "FORKED — Hackathon Sponsorships & Partnerships",
+    title: "Fork Circle — Hackathon Sponsorships & Partnerships",
     description:
-      "FORKED helps hackathons and communities connect with relevant sponsors, companies and partners.",
-    url: "https://fluxon.community",
+      "Fork Circle helps hackathons and communities connect with relevant sponsors, companies and partners.",
+    url: "https://forkcircle.community",
   },
 
   navigation: [
@@ -66,19 +66,19 @@ export const siteConfig = {
   },
 
   contact: {
-    officialEmail: "contact@fluxon.community",
-    partnershipsEmail: "partnerships@fluxon.community",
-    sponsorshipEmail: "sponsor@fluxon.community",
+    officialEmail: "",
+    partnershipsEmail: "",
+    sponsorshipEmail: "",
     location: "Bengaluru / New Delhi — Operating Globally",
   },
 
   socials: {
-    whatsapp: "https://chat.whatsapp.com/invite/fluxon-builders-hub",
-    linkedin: "https://www.linkedin.com/company/fluxon-community",
-    instagram: "https://www.instagram.com/fluxon.community",
-    twitter: "https://x.com/fluxon_tech",
-    github: "https://github.com/fluxon-community",
-    email: "mailto:contact@fluxon.community",
+    whatsapp: "",
+    linkedin: "",
+    instagram: "",
+    twitter: "",
+    github: "",
+    email: "",
   },
 
   collaborationTypes: [
@@ -98,7 +98,7 @@ export const siteConfig = {
       shortSummary:
         "Sponsor outreach, partnership coordination, event promotion and ecosystem connections.",
       description:
-        "We serve as the connective layer for hackathon organizers. From structuring sponsor pitch decks and identifying prospective industry backers to coordinating multi-community announcements and technical workshops, FORKED ensures hackathons achieve their target builder attendance and logistical support.",
+        "We serve as the connective layer for hackathon organizers. From structuring sponsor pitch decks and identifying prospective industry backers to coordinating multi-community announcements and technical workshops, Fork Circle ensures hackathons achieve their target builder attendance and logistical support.",
       deliverables: [
         "Curated outreach to active technology sponsors and venture funds",
         "Ecosystem cross-promotion across 15+ student developer networks",
@@ -113,7 +113,7 @@ export const siteConfig = {
       shortSummary:
         "Connect organizers with companies interested in financially supporting hackathons and technical events.",
       description:
-        "Securing capital is the number one bottleneck for high-impact technical initiatives. FORKED establishes transparent dialogues with corporations seeking developer relations (DevRel) presence, brand elevation, and engineering recruitment opportunities.",
+        "Securing capital is the number one bottleneck for high-impact technical initiatives. Fork Circle establishes transparent dialogues with corporations seeking developer relations (DevRel) presence, brand elevation, and engineering recruitment opportunities.",
       deliverables: [
         "Direct sponsor introduction pipelines with verified DevRel budgets",
         "Sponsorship tier customization and ROI packaging",
@@ -143,7 +143,7 @@ export const siteConfig = {
       shortSummary:
         "Connect organizers with industry professionals, founders, engineers and technical speakers.",
       description:
-        "High-caliber mentorship transforms a hackathon from a simple competition into an accelerator of talent. FORKED maintains an extensive network of senior software engineers, venture capitalists, technical founders, and open-source maintainers.",
+        "High-caliber mentorship transforms a hackathon from a simple competition into an accelerator of talent. Fork Circle maintains an extensive network of senior software engineers, venture capitalists, technical founders, and open-source maintainers.",
       deliverables: [
         "Keynote speakers on AI, systems design, and product engineering",
         "Hands-on mentors for 1-on-1 code reviews and architecture guidance",
@@ -161,7 +161,7 @@ export const siteConfig = {
         "Maximize your reach across genuine software builders. Through coordinated multi-channel campaigns, curated newsletter highlights, and collaborative event announcements, we deliver engaged registrations rather than passive impressions.",
       deliverables: [
         "Dedicated broadcast across WhatsApp, Discord, and Telegram builder rings",
-        "Featured spotlight in FORKED editorial digests and social feeds",
+        "Featured spotlight in Fork Circle editorial digests and social feeds",
         "Co-branded registration drives and custom digital flyers",
         "Live coverage and post-event highlight reels",
       ],
@@ -177,7 +177,7 @@ export const siteConfig = {
       deliverables: [
         "Inter-college collaboration frameworks and shared hackathon calendars",
         "Campus ambassador connections and joint technical hack nights",
-        "Access to FORKED builder resources and sponsorship playbooks",
+        "Access to Fork Circle builder resources and sponsorship playbooks",
         "Priority participation for member students in partner events",
       ],
       idealFor: "ACM chapters, IEEE student branches, GDG clubs, coding societies",
@@ -207,7 +207,7 @@ export const siteConfig = {
       step: "04",
       title: "Partner Coordination",
       description:
-        "FORKED mobilizes its network of tech sponsors, mentors, student leaders, and promotional channels.",
+        "Fork Circle mobilizes its network of tech sponsors, mentors, student leaders, and promotional channels.",
     },
     {
       step: "05",
@@ -383,10 +383,10 @@ export const siteConfig = {
       id: "opp-02",
       title: "Campus Community Lead Cohort",
       category: "Leadership Program",
-      organizer: "FORKED Ecosystem",
+      organizer: "Fork Circle Ecosystem",
       deadline: "Rolling Applications",
       tag: "Fellowship",
-      description: "Represent FORKED at your university: bring hackathon sponsorships and industry speakers to your campus.",
+      description: "Represent Fork Circle at your university: bring hackathon sponsorships and industry speakers to your campus.",
       linkText: "Apply as Campus Partner",
       href: "/collaborate",
     },
