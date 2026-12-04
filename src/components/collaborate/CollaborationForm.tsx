@@ -134,7 +134,7 @@ export function CollaborationForm() {
     } catch (err) {
       console.error("Submission failed:", err);
       setServerError(
-        "Network connection failed. Unable to reach the server. Please check your internet or email us directly at contact@fluxon.community."
+        "Network connection failed. Unable to reach the server. Please check your internet or email us directly at contact@forkcircle.community."
       );
     } finally {
       setIsSubmitting(false);
@@ -430,7 +430,7 @@ export function CollaborationForm() {
       {/* Submit Button */}
       <div className="pt-4 border-t border-surface-border flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="font-mono text-xs text-offwhite-300">
-          Reviewed within 48 business hours by the FLUXON Ecosystem team.
+          Reviewed within 48 business hours by the Fork Circle Ecosystem team.
         </div>
         <Button
           type="submit"
