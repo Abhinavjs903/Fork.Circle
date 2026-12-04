@@ -19,9 +19,9 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import BackgroundGrid from "@/components/shared/BackgroundGrid";
 
 export const metadata = {
-  title: "Collaboration Details — How FLUXON Empowers Tech Initiatives",
+  title: "Collaboration Details — How Fork Circle Empowers Tech Initiatives",
   description:
-    "Detailed breakdown of FLUXON's 6 collaboration tracks: Hackathon support, monetary sponsorship, in-kind resources, speakers, promotion, and college partnerships.",
+    "Detailed breakdown of Fork Circle's 6 collaboration tracks: Hackathon support, monetary sponsorship, in-kind resources, speakers, promotion, and college partnerships.",
 };
 
 export default function CollaborationDetailsPage() {
@@ -51,7 +51,7 @@ export default function CollaborationDetailsPage() {
           </div>
 
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white uppercase leading-[1.05]">
-            HOW FLUXON SUPPORTS PARTNERS.
+            HOW Fork Circle SUPPORTS PARTNERS.
           </h1>
 
           <p className="text-lg sm:text-xl text-offwhite-300 leading-relaxed max-w-3xl">
@@ -217,7 +217,7 @@ export default function CollaborationDetailsPage() {
             HAVE AN EVENT OR PARTNERSHIP READY?
           </h2>
           <p className="text-offwhite-300 text-base sm:text-lg">
-            Let’s discuss how FLUXON can connect you with sponsors, mentors,
+            Let’s discuss how Fork Circle can connect you with sponsors, mentors,
             and an active developer audience.
           </p>
           <div className="pt-2">
