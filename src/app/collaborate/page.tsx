@@ -21,7 +21,7 @@ import CollaborationForm from "@/components/collaborate/CollaborationForm";
 export const metadata = {
   title: "Collaborate With Us — Partner & Hackathon Inquiries",
   description:
-    "Submit a collaboration request to FLUXON. We support hackathons, student clubs, colleges, startups, and tech sponsors.",
+    "Submit a collaboration request to Fork Circle. We support hackathons, student clubs, colleges, startups, and tech sponsors.",
 };
 
 export default function CollaboratePage() {
@@ -82,7 +82,7 @@ export default function CollaboratePage() {
               INQUIRY PORTAL
             </Badge>
             <span className="font-mono text-xs uppercase tracking-widest text-offwhite-300">
-              // COLLABORATE WITH FLUXON
+              // COLLABORATE WITH Fork Circle
             </span>
           </div>
 
@@ -93,7 +93,7 @@ export default function CollaboratePage() {
           <p className="text-lg sm:text-xl text-offwhite-300 leading-relaxed max-w-3xl">
             Whether you are planning a campus hackathon, representing a developer
             platform looking for genuine builder traction, or leading a student
-            computing society, FLUXON is your execution partner.
+            computing society, Fork Circle is your execution partner.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-6 font-mono text-xs text-offwhite-300">
