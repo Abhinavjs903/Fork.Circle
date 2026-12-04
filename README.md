@@ -1,4 +1,4 @@
-# FORKED — Premium Technology Community Website
+# Fork Circle — Premium Technology Community Website
 
 > **Tagline**: BUILD. CONNECT. COLLABORATE.  
 > **Positioning**: An independent technology community connecting developers, students, hackathon organizers, startups, colleges, and industry sponsors.
@@ -7,12 +7,12 @@
 
 ## ✦ Overview
 
-FORKED is a modern, responsive, editorial-inspired website engineered for an emerging technology and builder collective. 
+Fork Circle is a modern, responsive, editorial-inspired website engineered for an emerging technology and builder collective. 
 
 It is crafted with a **premium minimalist editorial aesthetic**:
 - **Palette**: Deep graphite/obsidian canvas (`#07080B`), elevated surfaces (`#0D0F16`), crisp white/off-white typography, and electric cyan / neon teal highlights (`#00F2FE`, `#00F5D4`).
 - **Typography & Layout**: Bold oversized display typography, technical monospace badges, asymmetric grid alignments, and technical tick accents (`editorial-box`).
-- **Authentic Positioning**: Positions FORKED strictly as a technology builder community and sponsorship facilitator — avoiding generic coding bootcamps, job portals, or spammy course platforms.
+- **Authentic Positioning**: Positions Fork Circle strictly as a technology builder community and sponsorship facilitator — avoiding generic coding bootcamps, job portals, or spammy course platforms.
 
 ---
 
@@ -25,14 +25,14 @@ All 6 required pages plus the API endpoint are fully built and statically optimi
    - Main headline: `"WHERE BUILDERS CONNECT AND IDEAS MOVE FORWARD."`
    - Description & dual CTAs: `"Explore Collaborations"` and `"Join the Community"`.
    - Interactive editorial network topology HUD (`HeroVisual.tsx`).
-   - Sections: **Introduction**, **What We Do** (5 offerings), **Why FORKED** (4 core value pillars), **Collaboration Scope**, **Community Preview** (with live community terminal), and **Final CTA** (`"LET'S BUILD SOMETHING TOGETHER."`).
+   - Sections: **Introduction**, **What We Do** (5 offerings), **Why Fork Circle** (4 core value pillars), **Collaboration Scope**, **Community Preview** (with live community terminal), and **Final CTA** (`"LET'S BUILD SOMETHING TOGETHER."`).
 
 2. **About (`/about`)**:
-   - **Our Story**: The genesis of FORKED and why solving the sponsorship/mentorship isolation in student tech matters.
+   - **Our Story**: The genesis of Fork Circle and why solving the sponsorship/mentorship isolation in student tech matters.
    - **Our Mission**: To make technology opportunities, resources, and industry connections accessible to emerging builders.
    - **Our Vision**: To create a collaborative ecosystem where talent, ideas, resources, and opportunities meet.
    - **Our Values**: Collaboration, Innovation, Accessibility, Community, and Execution.
-   - Clear distinction of what FORKED is *not*.
+   - Clear distinction of what Fork Circle is *not*.
 
 3. **Collaborate With Us (`/collaborate`)**:
    - Opening headline: `"HAVE AN IDEA? LET'S MAKE IT HAPPEN."`
