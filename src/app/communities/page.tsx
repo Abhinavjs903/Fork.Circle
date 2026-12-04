@@ -23,7 +23,7 @@ import BackgroundGrid from "@/components/shared/BackgroundGrid";
 export const metadata = {
   title: "Communities — Developer & Hackathon Ecosystem",
   description:
-    "Explore FLUXON's builder community: join our WhatsApp group, connect with collegiate clubs, and explore upcoming hackathon initiatives.",
+    "Explore Fork Circle's builder community: join our WhatsApp group, connect with collegiate clubs, and explore upcoming hackathon initiatives.",
 };
 
 export default function CommunitiesPage() {
@@ -48,7 +48,7 @@ export default function CommunitiesPage() {
           </h1>
 
           <p className="text-lg sm:text-xl text-offwhite-300 leading-relaxed max-w-3xl">
-            FLUXON connects individual developers, university computing clubs,
+            Fork Circle connects individual developers, university computing clubs,
             hackathon squads, and industry mentors. Discover partner communities,
             browse active opportunities, and join our builder circle.
           </p>
@@ -87,7 +87,7 @@ export default function CommunitiesPage() {
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white uppercase">
-                JOIN THE FLUXON WHATSAPP COMMUNITY
+                JOIN THE Fork Circle WHATSAPP COMMUNITY
               </h2>
               <p className="text-offwhite-200 text-base sm:text-lg leading-relaxed max-w-2xl">
                 Our primary real-time communication channel. Share prototypes, find
@@ -180,7 +180,7 @@ export default function CommunitiesPage() {
             <div className="space-y-6 text-offwhite-200 leading-relaxed">
               <p>
                 Hackathons are where theoretical CS knowledge transforms into
-                shipped software. FLUXON acts as an informational hub linking
+                shipped software. Fork Circle acts as an informational hub linking
                 collegiate hackathons, virtual sprints, and corporate challenges.
               </p>
               <div className="space-y-3 font-mono text-xs">
@@ -310,7 +310,7 @@ export default function CommunitiesPage() {
             index="04"
             category="CURATED BULLETIN"
             title="COMMUNITY OPPORTUNITIES"
-            description="Selected hackathons, builder grants, and fellowship openings curated for members of the FLUXON ecosystem."
+            description="Selected hackathons, builder grants, and fellowship openings curated for members of the Fork Circle ecosystem."
             align="split"
           />
 
