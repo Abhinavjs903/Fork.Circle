@@ -33,10 +33,10 @@ export const metadata: Metadata = {
     "startups",
     "college tech societies",
     "developer relations",
-    "FORKED",
+    "Fork Circle",
   ],
-  authors: [{ name: "FORKED Community" }],
-  creator: "FORKED",
+  authors: [{ name: "Fork Circle Community" }],
+  creator: "Fork Circle",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.meta.description,
-    creator: "@fluxon_tech",
+    creator: "",
   },
-  metadataBase: new URL("https://fluxon.community"),
+  metadataBase: new URL("https://forkcircle.community"),
 };
 
 export default function RootLayout({
