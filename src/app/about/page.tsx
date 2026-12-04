@@ -10,7 +10,7 @@ import BackgroundGrid from "@/components/shared/BackgroundGrid";
 export const metadata = {
   title: "About — Independent Technology Community",
   description:
-    "Learn why FLUXON was founded, our mission to democratize technology opportunities, and the core values guiding our ecosystem.",
+    "Learn why Fork Circle was founded, our mission to democratize technology opportunities, and the core values guiding our ecosystem.",
 };
 
 export default function AboutPage() {
@@ -34,7 +34,7 @@ export default function AboutPage() {
               EDITORIAL MANIFESTO
             </Badge>
             <span className="font-mono text-xs uppercase tracking-widest text-offwhite-300">
-              // ABOUT FLUXON
+              // ABOUT Fork Circle
             </span>
           </div>
 
@@ -43,7 +43,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="text-lg sm:text-xl text-offwhite-300 leading-relaxed max-w-3xl">
-            FLUXON is an independent technology community connecting builders,
+            Fork Circle is an independent technology community connecting builders,
             hackathon organizers, collegiate societies, startups, and industry
             collaborators to create tangible opportunities.
           </p>
@@ -81,7 +81,7 @@ export default function AboutPage() {
             </p>
 
             <p>
-              <strong className="text-white">FLUXON was conceived to dismantle these silos.</strong> We
+              <strong className="text-white">Fork Circle was conceived to dismantle these silos.</strong> We
               stepped in not as a commercial academy or a recruitment agency, but as
               a collaborative ecosystem backbone. We exist to coordinate meaningful
               partnerships, curate verified sponsor relationships, and connect
@@ -171,7 +171,7 @@ export default function AboutPage() {
             index="04"
             category="GUIDING PRINCIPLES"
             title="OUR VALUES"
-            description="The foundational standards that steer every partnership, hackathon track, and community initiative at FLUXON."
+            description="The foundational standards that steer every partnership, hackathon track, and community initiative at Fork Circle."
             align="split"
           />
 
@@ -213,7 +213,7 @@ export default function AboutPage() {
                   // BOUNDARY DEFINITION
                 </span>
                 <h3 className="text-xl font-bold text-white mt-4 mb-2">
-                  What FLUXON is NOT
+                  What Fork Circle is NOT
                 </h3>
                 <ul className="text-xs text-offwhite-300 space-y-2 mt-4 font-mono">
                   <li className="flex items-center gap-2">
