@@ -16,7 +16,7 @@ export function Header() {
 
   const navigateToPanel = (index: number, id: string) => {
     if (!isHome) return;
-    window.dispatchEvent(new CustomEvent("fluxon-nav", { detail: { index, id } }));
+    window.dispatchEvent(new CustomEvent("forkcircle-nav", { detail: { index, id } }));
     window.history.replaceState(null, "", `#${id}`);
     setMobileMenuOpen(false);
   };
