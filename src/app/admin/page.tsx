@@ -101,7 +101,7 @@ export default function AdminDashboardPage() {
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-7">
           <div>
-            <p className="font-mono text-xs tracking-[0.25em] text-cyan-300">FLUXON / CONTROL ROOM</p>
+            <p className="font-mono text-xs tracking-[0.25em] text-cyan-300">Fork Circle / CONTROL ROOM</p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight">Admin dashboard</h1>
             <p className="mt-2 text-sm text-white/50">Private workspace for authorised team members.</p>
           </div>
