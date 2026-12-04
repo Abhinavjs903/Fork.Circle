@@ -325,7 +325,7 @@ export default function PartnershipEnquiryForm() {
       </div>
 
       <div className="fx-form__footer">
-        <p>Enquiries will be reviewed by the FLUXON team. Support is not guaranteed.</p>
+        <p>Enquiries will be reviewed by the Fork Circle team. Support is not guaranteed.</p>
         <button className="fx-button fx-button--primary" type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Submitting..." : "Submit Enquiry"} <ArrowUpRight aria-hidden="true" />
         </button>
